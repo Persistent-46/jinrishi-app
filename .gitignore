@@ -1,0 +1,16 @@
+# Build output
+android/build/
+android/toolchain/
+android/keystore/
+android/app/assets/
+*.apk
+*.log
+
+# Personal schedules
+*.ics
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

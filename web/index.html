@@ -1,0 +1,3282 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no, interactive-widget=resizes-content">
+<meta name="theme-color" id="metaTheme" content="#f5f1e8">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232f5f47'/%3E%3Cpath d='M17 33l10 10 21-22' fill='none' stroke='%23fbf8ee' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>今日事</title>
+<script>
+  (function () {
+    try {
+      var p = JSON.parse(localStorage.getItem('jinrishi.prefs.v1')) || {};
+      var mode = p.theme || 'system';
+      var dark = mode === 'dark' || (mode === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    } catch (e) {}
+  })();
+</script>
+<style>
+  :root,
+  html[data-theme="light"] {
+    --bg: #f5f1e8;
+    --surface: #fffcf5;
+    --surface-2: #efebe0;
+    --ink: #1f251f;
+    --muted: #6f756a;
+    --faint: #9aa095;
+    --line: rgba(31, 37, 31, .09);
+    --line-strong: rgba(31, 37, 31, .15);
+    --green: #2f5f47;
+    --green-press: #274f3b;
+    --on-green: #fbf8ee;
+    --green-soft: #dfe9df;
+    --amber: #a96f37;
+    --amber-soft: #f1e4d2;
+    --danger: #a8442f;
+    --danger-soft: #f3ddd6;
+    --scrim: rgba(28, 33, 26, .38);
+    --shadow: 0 14px 30px rgba(47, 63, 48, .10);
+    --shadow-sheet: 0 -18px 50px rgba(30, 40, 30, .18);
+    --toast-bg: #20261f;
+    --toast-ink: #f7f3e9;
+    --toast-accent: #a8d2b6;
+    --ring-track: rgba(31, 37, 31, .08);
+    --glow-1: rgba(160, 190, 160, .24);
+    --glow-2: rgba(201, 164, 116, .16);
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --bg: #121611;
+    --surface: #1b211a;
+    --surface-2: #242b23;
+    --ink: #ece9df;
+    --muted: #a0a699;
+    --faint: #777e72;
+    --line: rgba(236, 233, 223, .10);
+    --line-strong: rgba(236, 233, 223, .19);
+    --green: #8cc4a1;
+    --green-press: #a3d6b6;
+    --on-green: #142016;
+    --green-soft: #263429;
+    --amber: #d5a16d;
+    --amber-soft: #33281e;
+    --danger: #e08a75;
+    --danger-soft: #3a2420;
+    --scrim: rgba(0, 0, 0, .58);
+    --shadow: 0 16px 34px rgba(0, 0, 0, .35);
+    --shadow-sheet: 0 -20px 60px rgba(0, 0, 0, .55);
+    --toast-bg: #e9e4d8;
+    --toast-ink: #1b211a;
+    --toast-accent: #2f5f47;
+    --ring-track: rgba(236, 233, 223, .11);
+    --glow-1: rgba(72, 118, 86, .22);
+    --glow-2: rgba(160, 112, 62, .12);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(120% 70% at 100% 0%, var(--glow-1) 0%, rgba(0, 0, 0, 0) 55%),
+      radial-gradient(90% 60% at 0% 100%, var(--glow-2) 0%, rgba(0, 0, 0, 0) 60%);
+    transition: opacity .25s ease;
+  }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+  [hidden] { display: none !important; }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: var(--app-height, 100dvh);
+    max-width: 430px;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+
+  /* ---------------- top bar ---------------- */
+  .topbar {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(14px + env(safe-area-inset-top)) 22px 0;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: .035em;
+  }
+  .logo {
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: var(--green);
+    color: var(--on-green);
+    box-shadow: 0 3px 8px rgba(47, 95, 71, .22);
+  }
+  .iconbtn {
+    width: 40px;
+    height: 40px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    margin-right: -8px;
+    transition: background .15s ease;
+  }
+  .iconbtn:active { background: var(--surface-2); }
+  .iconbtn svg { display: block; }
+
+  /* ---------------- header ---------------- */
+  .head { flex: none; padding: 20px 22px 0; }
+  .date-line {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .date-block { min-width: 0; }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: .17em;
+    color: var(--faint);
+    margin-bottom: 7px;
+    text-transform: uppercase;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 14px;
+    height: 1px;
+    background: currentColor;
+    opacity: .7;
+  }
+  .date-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+  }
+  .date-row h1 {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.1;
+    font-weight: 730;
+    letter-spacing: -.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .calendar-glyph {
+    color: var(--faint);
+    display: flex;
+    margin-top: 5px;
+    opacity: .8;
+  }
+  #datePicker {
+    position: absolute;
+    inset: -6px -8px;
+    width: calc(100% + 16px);
+    height: calc(100% + 12px);
+    opacity: 0;
+    border: 0;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    background: transparent;
+  }
+  .weekday-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 7px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: .05em;
+    min-height: 24px;
+  }
+  .ghost-btn {
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 650;
+    padding: 4px 9px;
+    border-radius: 20px;
+    letter-spacing: .02em;
+  }
+  .ghost-btn:active { background: var(--green-soft); }
+  .ring {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    margin-top: 2px;
+  }
+  .ring svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+  .ring .num {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.02em;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    color: var(--ink);
+  }
+  .ring .num span { color: var(--faint); font-weight: 500; }
+  #ringFill { transition: stroke-dasharray .45s cubic-bezier(.3, .8, .3, 1); }
+  .subline {
+    margin: 13px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+    min-height: 19px;
+    line-height: 1.45;
+  }
+  .subline b { color: var(--ink); font-weight: 650; }
+
+  /* ---------------- week strip ---------------- */
+  .week {
+    flex: none;
+    display: flex;
+    align-items: stretch;
+    padding: 18px 10px 2px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .day {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 0 10px;
+    border: 0;
+    border-radius: 15px;
+    background: transparent;
+    color: var(--muted);
+    position: relative;
+    transition: transform .12s ease;
+  }
+  .day:active { transform: scale(.94); }
+  .day .wd {
+    font-size: 10.5px;
+    letter-spacing: .05em;
+    color: var(--faint);
+  }
+  .day .dnum {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    font-weight: 550;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -.01em;
+    transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+  }
+  .day.sel .dnum {
+    background: var(--green);
+    color: var(--on-green);
+    font-weight: 650;
+    box-shadow: 0 5px 12px rgba(47, 95, 71, .24);
+  }
+  .day.sel .wd { color: var(--green); font-weight: 650; }
+  .day.today:not(.sel) .dnum { box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .day.today:not(.sel) .wd { color: var(--ink); font-weight: 600; }
+  .day .dot {
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 3.5px;
+    height: 3.5px;
+    border-radius: 50%;
+    background: var(--green);
+    opacity: .55;
+  }
+  .day.sel .dot { opacity: 0; }
+
+  /* ---------------- scroll area ---------------- */
+  .scroll {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding: 2px 22px 14px;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+  }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  .exam-wrap { margin: 10px 0 2px; }
+  .exam-card {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: linear-gradient(135deg, var(--green-soft) 0%, var(--surface) 74%);
+    color: var(--ink);
+    text-align: left;
+    transition: transform .12s ease, border-color .18s ease;
+  }
+  .exam-card:active { transform: scale(.992); border-color: rgba(47, 95, 71, .28); }
+  .exam-card::after {
+    content: "";
+    position: absolute;
+    right: -28px;
+    top: -52px;
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: var(--green);
+    opacity: .055;
+    pointer-events: none;
+  }
+  .exam-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: var(--surface);
+    color: var(--green);
+    box-shadow: 0 3px 9px rgba(47, 63, 48, .10);
+  }
+  .exam-copy {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .exam-pre, .exam-post {
+    flex: none;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    letter-spacing: .01em;
+  }
+  .exam-school {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: 15.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .exam-count {
+    flex: none;
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+    position: relative;
+    z-index: 1;
+  }
+  .exam-count b {
+    font-size: 27px;
+    line-height: 1;
+    font-weight: 730;
+    letter-spacing: -.035em;
+  }
+  .exam-count span { font-size: 10.5px; font-weight: 550; }
+  .exam-count.today { font-size: 13px; font-weight: 700; letter-spacing: .02em; }
+  .exam-count.over { display: none; }
+  .exam-chev {
+    flex: none;
+    color: var(--faint);
+    display: flex;
+    margin-left: -4px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .field { margin-top: 16px; }
+  .field-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .08em;
+    color: var(--muted);
+  }
+  .form-field[type="date"] { display: block; min-height: 47px; }
+  .clear-target {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 10px;
+    border: 0;
+    background: transparent;
+    color: var(--danger);
+    font-size: 12px;
+    font-weight: 550;
+    text-align: center;
+    border-radius: 10px;
+  }
+  .clear-target:active { background: var(--danger-soft); }
+
+  .banner {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0 2px;
+    padding: 8px 9px 8px 13px;
+    background: var(--amber-soft);
+    border-radius: 13px;
+    font-size: 12.5px;
+    color: var(--amber);
+    animation: bannerIn .25s ease both;
+  }
+  .banner .bicon { flex: none; display: flex; opacity: .9; }
+  .banner .txt {
+    flex: 1;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: var(--ink);
+    opacity: .82;
+  }
+  .banner .txt b { font-weight: 700; opacity: 1; }
+  .banner button {
+    flex: none;
+    border: 0;
+    background: transparent;
+    color: var(--amber);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 6px 5px;
+    white-space: nowrap;
+    border-radius: 8px;
+  }
+  .banner button:active { background: rgba(169, 111, 55, .1); }
+  @keyframes bannerIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+  .list-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0 3px;
+    min-height: 32px;
+  }
+  .list-head .label {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .16em;
+    color: var(--faint);
+  }
+  .list-head .count {
+    font-size: 11px;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .02em;
+  }
+
+  .task {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+    min-height: 55px;
+  }
+  .task:last-child { border-bottom-color: transparent; }
+  .task.is-new { animation: taskIn .38s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes taskIn {
+    from { opacity: 0; transform: translateY(-5px); background: var(--green-soft); }
+    to { opacity: 1; transform: none; background: transparent; }
+  }
+  .cb {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    flex: none;
+    border: 1.5px solid #b9bdaf;
+    background: transparent;
+    display: grid;
+    place-items: center;
+    color: transparent;
+    padding: 0;
+    transition: background .18s ease, border-color .18s ease, transform .12s ease;
+  }
+  html[data-theme="dark"] .cb { border-color: #5b6457; }
+  .cb:active { transform: scale(.9); }
+  .cb svg { opacity: 0; transform: scale(.6); transition: opacity .16s ease, transform .18s ease; }
+  .task.done .cb {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--on-green);
+  }
+  .task.done .cb svg { opacity: 1; transform: scale(1); }
+  .task .txt {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    padding: 4px 0;
+    text-align: left;
+    font-size: 15.5px;
+    line-height: 1.45;
+    letter-spacing: .005em;
+    overflow-wrap: anywhere;
+    border-radius: 4px;
+  }
+  .task .txt:active { opacity: .6; }
+  .task.done .txt {
+    color: var(--faint);
+    text-decoration: line-through;
+    text-decoration-thickness: 1px;
+  }
+  .task .more {
+    width: 38px;
+    height: 38px;
+    margin-right: -10px;
+    flex: none;
+    border: 0;
+    background: transparent;
+    color: var(--faint);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .task .more:active { background: var(--surface-2); }
+  .task .restore {
+    flex: none;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: .02em;
+    padding: 8px 6px;
+    margin-right: -2px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .task .restore:active { background: var(--green-soft); }
+  .task .prio {
+    flex: none;
+    min-width: 19px;
+    height: 19px;
+    display: grid;
+    place-items: center;
+    margin-left: -4px;
+    padding: 0 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1;
+    border-radius: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .task .prio-1 { color: var(--danger); background: var(--danger-soft); }
+  .task .prio-2 { color: var(--amber); background: var(--amber-soft); }
+  .task .prio-3 { color: var(--green); background: var(--green-soft); }
+  .task .prio-4 { color: var(--muted); background: var(--surface-2); }
+  .task.done .prio { opacity: .55; }
+
+  .done-head {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 17px 0 7px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12.5px;
+    text-align: left;
+    min-height: 44px;
+  }
+  .done-head .done-action {
+    margin-left: auto;
+    color: var(--faint);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+  .done-head .chev {
+    margin-left: 6px;
+    color: var(--faint);
+    display: flex;
+    transition: transform .2s ease;
+  }
+  .done-head.open .chev { transform: rotate(180deg); }
+  .done-list { animation: listIn .22s ease both; }
+  @keyframes listIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 46px 10px 28px;
+    animation: emptyIn .4s ease both;
+  }
+  @keyframes emptyIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .empty .art {
+    width: 66px;
+    height: 66px;
+    color: var(--green);
+    opacity: .72;
+    margin-bottom: 14px;
+  }
+  .empty h2 {
+    margin: 0;
+    font-size: 15.5px;
+    font-weight: 650;
+    letter-spacing: .01em;
+  }
+  .empty p {
+    margin: 7px 0 0;
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    max-width: 220px;
+  }
+
+  /* ---------------- composer ---------------- */
+  .composer-wrap {
+    flex: none;
+    padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(to top, var(--bg) 62%, rgba(245, 241, 232, 0));
+  }
+  html[data-theme="dark"] .composer-wrap {
+    background: linear-gradient(to top, var(--bg) 62%, rgba(18, 22, 17, 0));
+  }
+  .composer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 19px;
+    padding: 7px 7px 7px 17px;
+    box-shadow: var(--shadow);
+    transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .composer:focus-within {
+    border-color: rgba(47, 95, 71, .32);
+    box-shadow: 0 14px 30px rgba(47, 63, 48, .13), 0 0 0 3px rgba(47, 95, 71, .06);
+  }
+  .composer input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font-size: 16px;
+    color: var(--ink);
+    padding: 9px 0;
+  }
+  .composer input::placeholder { color: var(--faint); opacity: 1; }
+  .send {
+    width: 38px;
+    height: 38px;
+    border: 0;
+    border-radius: 50%;
+    flex: none;
+    background: var(--green);
+    color: var(--on-green);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 4px 10px rgba(47, 95, 71, .22);
+    transition: opacity .15s ease, transform .12s ease;
+  }
+  .send:active { transform: scale(.92); }
+  .send:disabled { opacity: .42; box-shadow: none; }
+  .hint {
+    text-align: center;
+    margin-top: 9px;
+    font-size: 9.5px;
+    letter-spacing: .05em;
+    color: var(--faint);
+  }
+
+  /* ---------------- sheet ---------------- */
+  .scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: var(--scrim);
+    opacity: 0;
+    transition: opacity .22s ease;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+  .scrim.show { opacity: 1; }
+  .sheet {
+    position: fixed;
+    z-index: 50;
+    left: 50%;
+    bottom: 0;
+    width: 100%;
+    max-width: 430px;
+    max-height: 90dvh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--surface);
+    border-radius: 26px 26px 0 0;
+    padding: 9px 22px calc(20px + env(safe-area-inset-bottom));
+    box-shadow: var(--shadow-sheet);
+    transform: translate(-50%, 104%);
+    transition: transform .3s cubic-bezier(.22, .9, .3, 1);
+    scrollbar-width: none;
+  }
+  .sheet::-webkit-scrollbar { display: none; }
+  .sheet.show { transform: translate(-50%, 0); }
+  .sheet-grab {
+    width: 36px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--line-strong);
+    margin: 0 auto 16px;
+  }
+  .sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+  .sheet-head h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .sheet-close {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    background: var(--surface-2);
+    color: var(--muted);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-right: -6px;
+  }
+  .sheet-task {
+    margin: 2px 0 14px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+    background: transparent;
+    text-align: left;
+    font-size: 14.5px;
+    color: var(--ink);
+  }
+  .option .oicon {
+    width: 22px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  .option .sub {
+    margin-left: auto;
+    color: var(--faint);
+    font-size: 11.5px;
+    flex: none;
+    max-width: 58%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .option.danger, .option.danger .oicon { color: var(--danger); }
+  .option:active { background: var(--surface-2); }
+  .sheet-note {
+    margin: 14px 0 0;
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--faint);
+  }
+  .form-field {
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: 13px;
+    background: var(--bg);
+    padding: 12px 14px;
+    font-size: 16px;
+    color: var(--ink);
+    outline: 0;
+  }
+  .form-field:focus, .form-field:focus-visible {
+    outline: none;
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(47, 95, 71, .08);
+  }
+  html[data-theme="dark"] .form-field:focus,
+  html[data-theme="dark"] .form-field:focus-visible {
+    box-shadow: 0 0 0 3px rgba(140, 196, 161, .10);
+  }
+  .form-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-top: 18px;
+  }
+  .btn {
+    border: 0;
+    border-radius: 12px;
+    min-height: 44px;
+    padding: 0 18px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .btn-ghost {
+    background: var(--surface-2);
+    color: var(--ink);
+  }
+  .btn-primary {
+    background: var(--green);
+    color: var(--on-green);
+  }
+  .btn-danger {
+    background: var(--danger);
+    color: #fff;
+  }
+  .btn:disabled { opacity: .45; }
+  .confirm-text {
+    margin: 2px 0 6px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .complete-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2px 0 0;
+  }
+  .complete-art {
+    margin: 0 0 14px;
+    color: var(--green);
+    display: flex;
+  }
+  .complete-art .art-soft { color: var(--green); opacity: .14; }
+  .complete-art .art-rays { color: var(--green); opacity: .42; }
+  .complete-art .art-solid { color: var(--green); }
+  .complete-art .art-check { color: var(--on-green); }
+  .complete-title {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .complete-note {
+    margin: 8px 0 0;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .complete-task {
+    margin: 18px 0 2px;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-radius: 12px;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .complete-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  .complete-actions .btn { flex: 1; min-height: 46px; }
+  .complete-hint {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--faint);
+  }
+  .section-label {
+    margin: 20px 0 8px;
+    font-size: 10.5px;
+    font-weight: 650;
+    letter-spacing: .15em;
+    color: var(--faint);
+  }
+  .segment {
+    display: flex;
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 13px;
+  }
+  .segment button {
+    flex: 1;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    min-height: 38px;
+    font-size: 12.5px;
+    font-weight: 550;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .segment button.active {
+    background: var(--surface);
+    color: var(--ink);
+    font-weight: 650;
+    box-shadow: 0 1px 5px rgba(31, 37, 31, .10);
+  }
+  /* ---------------- courses ---------------- */
+  .course-section { margin: 10px 0 2px; }
+  .course-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2px 7px;
+  }
+  .course-head .label {
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .16em;
+    color: var(--faint);
+  }
+  .course-week {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border: 0;
+    background: transparent;
+    color: var(--green);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 4px 0 4px 8px;
+    border-radius: 6px;
+  }
+  .course-week:active { opacity: .6; }
+  .course-list {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    overflow: hidden;
+  }
+  .course-item {
+    width: 100%;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 11px 13px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+  }
+  .course-item:last-child { border-bottom: 0; }
+  .course-item:active { background: var(--surface-2); }
+  .course-time {
+    width: 42px;
+    flex: none;
+    text-align: right;
+    padding-top: 1px;
+  }
+  .course-time b {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    font-variant-numeric: tabular-nums;
+  }
+  .course-time span {
+    display: block;
+    margin-top: 2px;
+    font-size: 9.5px;
+    color: var(--faint);
+    font-variant-numeric: tabular-nums;
+  }
+  .course-body {
+    flex: 1;
+    min-width: 0;
+    padding-left: 10px;
+    border-left: 2px solid var(--cc, var(--green));
+  }
+  .course-title-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .course-title {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .course-meta {
+    margin-top: 4px;
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .course-tag {
+    flex: none;
+    font-size: 8.5px;
+    font-weight: 650;
+    letter-spacing: .02em;
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .course-tag.exam { background: var(--danger-soft); color: var(--danger); }
+  .course-tag.makeup { background: var(--amber-soft); color: var(--amber); }
+  .course-empty {
+    padding: 11px 13px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 12px;
+    color: var(--faint);
+    font-size: 11.5px;
+  }
+
+  /* ---------------- timetable sheet ---------------- */
+  .timetable-range {
+    margin: -2px 0 15px;
+    font-size: 11.5px;
+    color: var(--faint);
+    letter-spacing: .02em;
+  }
+  .tt-day {
+    padding: 13px 0;
+    border-top: 1px solid var(--line);
+  }
+  .tt-day:first-of-type { border-top: 0; }
+  .tt-day-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .tt-weekday { font-size: 12.5px; font-weight: 650; color: var(--ink); }
+  .tt-date { font-size: 11.5px; color: var(--muted); }
+  .tt-day-head em {
+    margin-left: auto;
+    font-style: normal;
+    font-size: 10.5px;
+    color: var(--faint);
+  }
+  .tt-day.today .tt-weekday, .tt-day.today .tt-date { color: var(--green); }
+  .tt-courses { display: flex; flex-direction: column; gap: 6px; }
+  .tt-course {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 8px 10px;
+    border: 0;
+    border-left: 3px solid var(--cc, var(--green));
+    border-radius: 8px;
+    background: var(--surface-2);
+    color: var(--ink);
+    text-align: left;
+  }
+  .tt-course:active { opacity: .75; }
+  .tt-course .tt-time {
+    width: 34px;
+    flex: none;
+    padding-top: 1px;
+    font-size: 11px;
+    font-weight: 650;
+    color: var(--green);
+    font-variant-numeric: tabular-nums;
+  }
+  .tt-course .tt-info { flex: 1; min-width: 0; }
+  .tt-course .tt-info b {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tt-course .tt-info span {
+    display: block;
+    margin-top: 2px;
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .tt-empty { padding: 2px 0 2px 1px; font-size: 11px; color: var(--faint); }
+  .tt-actions { display: flex; gap: 10px; margin-top: 20px; }
+  .tt-actions .btn { flex: 1; font-size: 12.5px; }
+  .tt-actions .danger { color: var(--danger); background: var(--danger-soft); }
+
+  .timetable-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 10px 4px 2px;
+  }
+  .timetable-intro .intro-icon {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 14px;
+    background: var(--green-soft);
+    color: var(--green);
+  }
+  .timetable-intro h3 { margin: 0; font-size: 17px; font-weight: 700; }
+  .timetable-intro p {
+    margin: 8px 0 16px;
+    max-width: 250px;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+  .timetable-intro .btn { min-width: 180px; }
+
+  .course-detail-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .course-detail h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .course-detail-when {
+    margin: 6px 0 16px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .detail-row {
+    display: flex;
+    gap: 12px;
+    padding: 10px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+  }
+  .detail-row .k { width: 42px; flex: none; color: var(--faint); }
+  .detail-row .v { flex: 1; color: var(--ink); overflow-wrap: anywhere; }
+
+  .field-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .field-head .field-label { margin-bottom: 0; }
+  .field-optional {
+    font-size: 10.5px;
+    letter-spacing: .04em;
+    color: var(--faint);
+  }
+  .prio-control {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    padding: 4px;
+    background: var(--surface-2);
+    border: 1px solid transparent;
+    border-radius: 15px;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .prio-control:focus-within {
+    border-color: rgba(47, 95, 71, .32);
+    box-shadow: 0 0 0 3px rgba(47, 95, 71, .07);
+  }
+  html[data-theme="dark"] .prio-control:focus-within {
+    box-shadow: 0 0 0 3px rgba(140, 196, 161, .10);
+  }
+  .prio-step {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border: 0;
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 1px 4px rgba(31, 37, 31, .08);
+    transition: opacity .15s ease, transform .1s ease, color .15s ease;
+  }
+  .prio-step:active { transform: scale(.94); color: var(--ink); }
+  .prio-step:disabled {
+    opacity: .28;
+    box-shadow: none;
+    background: transparent;
+    transform: none;
+  }
+  .prio-value {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    padding: 6px 0;
+    text-align: center;
+    font: inherit;
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+  .prio-value::-webkit-outer-spin-button,
+  .prio-value::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  .prio-value:focus,
+  .prio-value:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .prio-value::placeholder {
+    color: var(--faint);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: .02em;
+  }
+  .prio-hint {
+    display: block;
+    margin-top: 8px;
+    font-size: 10.5px;
+    letter-spacing: .02em;
+    color: var(--faint);
+  }
+  .settings-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 2px 0;
+    border-top: 1px solid var(--line);
+    margin-top: 18px;
+    font-size: 11.5px;
+    color: var(--faint);
+    line-height: 1.6;
+  }
+  .settings-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .settings-brand .mini-logo {
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    background: var(--green);
+    color: var(--on-green);
+    display: grid;
+    place-items: center;
+  }
+
+  /* ---------------- toast ---------------- */
+  .toast {
+    position: fixed;
+    z-index: 70;
+    left: 50%;
+    bottom: calc(94px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 10px);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    max-width: calc(100% - 40px);
+    background: var(--toast-bg);
+    color: var(--toast-ink);
+    border-radius: 12px;
+    padding: 10px 12px 10px 15px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, .22);
+    font-size: 12.5px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+  }
+  .toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+  }
+  .toast-msg {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast-action {
+    border: 0;
+    background: transparent;
+    color: var(--toast-accent);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 2px 0 2px 4px;
+    flex: none;
+  }
+
+  #importFile, #timetableFile {
+    position: fixed;
+    width: 1px;
+    height: 1px;
+    left: -9999px;
+    top: 0;
+    opacity: 0;
+    display: none;
+  }
+
+  @media (max-height: 760px) {
+    .head { padding-top: 13px; }
+    .date-row h1 { font-size: 29px; }
+    .ring { width: 58px; height: 58px; }
+    .week { padding-top: 13px; }
+    .subline { margin-top: 9px; }
+    .task { padding: 11px 0; min-height: 51px; }
+    .empty { padding-top: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: .001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: .001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12.5l4.2 4.2L19 6.9" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      今日事
+    </div>
+    <button class="iconbtn" id="settingsBtn" type="button" aria-label="设置">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 7h10M18 7h2M4 17h2M10 17h10" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <circle cx="16" cy="7" r="2.1" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="8" cy="17" r="2.1" stroke="currentColor" stroke-width="1.7"/>
+      </svg>
+    </button>
+  </div>
+
+  <header class="head">
+    <div class="date-line">
+      <div class="date-block">
+        <div class="eyebrow" id="eyebrow">TODAY</div>
+        <div class="date-row">
+          <h1 id="dateTitle">11月28日</h1>
+          <span class="calendar-glyph" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none">
+              <rect x="3.5" y="5.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M8 3.5v4M16 3.5v4M3.5 10h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <input type="date" id="datePicker" aria-label="选择日期">
+        </div>
+        <p class="weekday-row">
+          <span id="weekday">星期六</span>
+          <button class="ghost-btn" id="backToday" type="button" hidden>回到今天</button>
+        </p>
+      </div>
+      <div class="ring" id="ring" role="img" aria-label="完成进度">
+        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="27.5" fill="none" stroke="var(--ring-track)" stroke-width="3.5"/>
+          <circle id="ringFill" cx="32" cy="32" r="27.5" fill="none" stroke="var(--green)" stroke-width="3.5"
+                  stroke-linecap="round" stroke-dasharray="0 172.8"/>
+        </svg>
+        <div class="num" id="ringText">0<span>/0</span></div>
+      </div>
+    </div>
+    <p class="subline" id="subline">今天想做点什么</p>
+  </header>
+
+  <nav class="week" id="week" aria-label="星期"></nav>
+
+  <main class="scroll" id="scroll">
+    <div id="examWrap"></div>
+    <div id="courseWrap"></div>
+    <div id="carryWrap"></div>
+    <div id="listHead"></div>
+    <div id="taskArea"></div>
+    <div id="doneArea"></div>
+  </main>
+
+  <div class="composer-wrap">
+    <form class="composer" id="addForm" autocomplete="off">
+      <input id="taskInput" type="text" maxlength="120" placeholder="添加今天要做的事"
+             enterkeyhint="done" aria-label="新任务" autocomplete="off" spellcheck="false">
+      <button class="send" id="addBtn" type="submit" aria-label="添加任务" disabled>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </form>
+    <div class="hint">你的小事只存在这台手机 · 设置里可以备份</div>
+  </div>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="操作面板" hidden></section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>
+  <span class="toast-msg" id="toastMsg"></span>
+  <button class="toast-action" id="toastAction" type="button" hidden>撤销</button>
+</div>
+
+<input type="file" id="importFile" accept=".json,application/json,text/plain">
+<input type="file" id="timetableFile" accept=".ics,text/calendar,text/plain">
+
+<script>
+(function () {
+  'use strict';
+
+  // Very old WebViews on Android 7 may lack padStart; keep the date helpers safe.
+  if (!String.prototype.padStart) {
+    String.prototype.padStart = function (targetLength, padString) {
+      targetLength = Math.floor(targetLength) || 0;
+      if (targetLength <= this.length) return String(this);
+      padString = padString === undefined ? ' ' : String(padString);
+      var padding = '';
+      while (padding.length < targetLength - this.length) padding += padString;
+      return padding.slice(0, targetLength - this.length) + String(this);
+    };
+  }
+
+  /* ---------------- constants ---------------- */
+  const TASKS_KEY = 'jinrishi.tasks.v1';
+  const PREFS_KEY = 'jinrishi.prefs.v1';
+  const COURSES_KEY = 'jinrishi.courses.v1';
+  const MAX_TEXT = 120;
+  const MAX_TASKS = 20000;
+  const MAX_COURSES = 3000;
+  const COURSE_COLORS = ['#3f6b52', '#a96f37', '#5a6f8c', '#8a5a44', '#6e5a7e'];
+  const WEEK_CN = ['日', '一', '二', '三', '四', '五', '六'];
+  const RING_C = 2 * Math.PI * 27.5;
+  const ENCOURAGEMENTS = [
+    '做完一件，心里就轻一点',
+    '今天也在稳稳地向前走',
+    '认真生活的样子，很好看',
+    '每一件小事，都算数',
+    '不着急，完成一件就很好',
+    '你比刚才更靠近轻松一点了',
+    '把这一件做好，今天就不算白过'
+  ];
+
+  /* ---------------- elements ---------------- */
+  const $ = (id) => document.getElementById(id);
+  const app = $('app');
+  const dateTitle = $('dateTitle');
+  const datePicker = $('datePicker');
+  const eyebrow = $('eyebrow');
+  const weekday = $('weekday');
+  const backToday = $('backToday');
+  const ringFill = $('ringFill');
+  const ringText = $('ringText');
+  const ring = $('ring');
+  const subline = $('subline');
+  const week = $('week');
+  const scroll = $('scroll');
+  const examWrap = $('examWrap');
+  const courseWrap = $('courseWrap');
+  const carryWrap = $('carryWrap');
+  const listHead = $('listHead');
+  const taskArea = $('taskArea');
+  const doneArea = $('doneArea');
+  const addForm = $('addForm');
+  const taskInput = $('taskInput');
+  const addBtn = $('addBtn');
+  const settingsBtn = $('settingsBtn');
+  const scrim = $('scrim');
+  const sheet = $('sheet');
+  const toast = $('toast');
+  const toastMsg = $('toastMsg');
+  const toastAction = $('toastAction');
+  const importFile = $('importFile');
+  const timetableFile = $('timetableFile');
+  const metaTheme = $('metaTheme');
+
+  /* ---------------- state ---------------- */
+  let tasks = loadTasks();
+  let courses = loadCourses();
+  let prefs = loadPrefs();
+  let selected = todayKey();
+  let doneOpen = false;
+  let sheetOpen = false;
+  let sheetContext = null;
+  let lastFocus = null;
+  let toastTimer = null;
+  let toastHandler = null;
+  let closeTimer = null;
+  let highlightId = null;
+  let suppressWeekClick = false;
+  let lastToday = todayKey();
+  let storageWarned = false;
+  let lastEncouragement = '';
+
+  const systemDark = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+  /* ---------------- date helpers ---------------- */
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function keyOf(d) {
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+  function parseKey(key) {
+    const p = String(key).split('-').map(Number);
+    return new Date(p[0], p[1] - 1, p[2]);
+  }
+  function todayKey() { return keyOf(new Date()); }
+  function isValidDateKey(key) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(String(key))) return false;
+    const d = parseKey(key);
+    return !isNaN(d.getTime()) && keyOf(d) === key;
+  }
+  function addDays(key, n) {
+    const d = parseKey(key);
+    d.setDate(d.getDate() + n);
+    return keyOf(d);
+  }
+  function startOfWeek(key) {
+    const d = parseKey(key);
+    const diff = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - diff);
+    return d;
+  }
+  function dateLabel(key) {
+    const today = todayKey();
+    if (key === today) return '今天';
+    if (key === addDays(today, -1)) return '昨天';
+    if (key === addDays(today, 1)) return '明天';
+    const d = parseKey(key);
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+  function fullDateLabel(key) {
+    const d = parseKey(key);
+    return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+
+  /* ---------------- storage ---------------- */
+  function cleanKaoyan(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const school = String(raw.school == null ? '' : raw.school).replace(/\s+/g, ' ').trim().slice(0, 30);
+    const date = String(raw.date == null ? '' : raw.date);
+    if (!school || !isValidDateKey(date)) return null;
+    return { school: school, date: date };
+  }
+  function loadPrefs() {
+    const fallback = { theme: 'system', kaoyan: null };
+    try {
+      const raw = JSON.parse(localStorage.getItem(PREFS_KEY));
+      if (!raw || typeof raw !== 'object') return fallback;
+      return {
+        theme: ['system', 'light', 'dark'].indexOf(raw.theme) >= 0 ? raw.theme : 'system',
+        kaoyan: cleanKaoyan(raw.kaoyan)
+      };
+    } catch (e) {}
+    return fallback;
+  }
+  function savePrefs() {
+    try { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); } catch (e) {}
+  }
+  function cleanPriority(value) {
+    if (value == null || value === '') return null;
+    const n = Number(value);
+    if (Number.isInteger(n) && n >= 1 && n <= 999) return n;
+    if (value === 'high') return 1;
+    if (value === 'low') return 4;
+    if (value === 'normal') return 3;
+    return null;
+  }
+  function normalizeTask(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const text = String(raw.text == null ? '' : raw.text).replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
+    if (!text) return null;
+    if (!isValidDateKey(raw.date)) return null;
+    let id = typeof raw.id === 'string' ? raw.id.slice(0, 100) : '';
+    if (!id) id = uid();
+    const done = !!raw.done;
+    const priority = cleanPriority(raw.priority);
+    const createdAt = Number.isFinite(raw.createdAt) ? raw.createdAt : Date.now();
+    const doneAt = done ? (Number.isFinite(raw.doneAt) ? raw.doneAt : createdAt) : null;
+    return { id: id, text: text, date: raw.date, done: done, priority: priority, createdAt: createdAt, doneAt: doneAt };
+  }
+  function loadTasks() {
+    try {
+      const raw = localStorage.getItem(TASKS_KEY);
+      if (!raw) return [];
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return [];
+      const seen = Object.create(null);
+      const out = [];
+      for (const item of arr) {
+        const t = normalizeTask(item);
+        if (!t || seen[t.id]) continue;
+        seen[t.id] = true;
+        out.push(t);
+        if (out.length >= MAX_TASKS) break;
+      }
+      return out;
+    } catch (e) {
+      try { localStorage.setItem(TASKS_KEY + '.broken', localStorage.getItem(TASKS_KEY) || ''); } catch (x) {}
+      return [];
+    }
+  }
+  function saveTasks() {
+    try {
+      localStorage.setItem(TASKS_KEY, JSON.stringify(tasks));
+    } catch (e) {
+      if (!storageWarned) {
+        storageWarned = true;
+        showToast('手机空间不够了，这次没能保存');
+      }
+    }
+  }
+
+  function cleanTime(value) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(String(value || '').trim());
+    if (!m) return '';
+    const h = Number(m[1]);
+    const mi = Number(m[2]);
+    if (h < 0 || h > 23 || mi < 0 || mi > 59) return '';
+    return pad(h) + ':' + pad(mi);
+  }
+  function hashString(value) {
+    let h = 2166136261;
+    const s = String(value || '');
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(36);
+  }
+  function cleanCourse(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const title = String(raw.title == null ? '' : raw.title).replace(/\s+/g, ' ').trim().slice(0, 80);
+    const date = String(raw.date == null ? '' : raw.date);
+    if (!title || !isValidDateKey(date)) return null;
+    const start = cleanTime(raw.start);
+    if (!start) return null;
+    let end = cleanTime(raw.end);
+    if (!end) end = start;
+    const id = String(raw.id || '').slice(0, 80) || ('c' + hashString((raw.uid || title) + '|' + date + '|' + start));
+    return {
+      id: id,
+      uid: String(raw.uid || '').slice(0, 160),
+      title: title,
+      date: date,
+      start: start,
+      end: end,
+      location: String(raw.location || '').replace(/\s+/g, ' ').trim().slice(0, 120),
+      teacher: String(raw.teacher || '').replace(/\s+/g, ' ').trim().slice(0, 40),
+      weeks: String(raw.weeks || '').replace(/\s+/g, ' ').trim().slice(0, 40),
+      periods: String(raw.periods || '').replace(/\s+/g, ' ').trim().slice(0, 30),
+      type: String(raw.type || '课程').replace(/\s+/g, ' ').trim().slice(0, 20) || '课程',
+      code: String(raw.code || '').trim().slice(0, 30),
+      note: String(raw.note || '').trim().slice(0, 160)
+    };
+  }
+  function cleanCourseList(raw) {
+    if (!Array.isArray(raw)) return [];
+    const seen = Object.create(null);
+    const out = [];
+    for (const item of raw.slice(0, MAX_COURSES)) {
+      const c = cleanCourse(item);
+      if (!c || seen[c.id]) continue;
+      seen[c.id] = true;
+      out.push(c);
+    }
+    out.sort(function (a, b) { return a.date.localeCompare(b.date) || a.start.localeCompare(b.start); });
+    return out;
+  }
+  function loadCourses() {
+    try {
+      const raw = localStorage.getItem(COURSES_KEY);
+      if (!raw) return [];
+      return cleanCourseList(JSON.parse(raw));
+    } catch (e) { return []; }
+  }
+  function saveCourses() {
+    try {
+      localStorage.setItem(COURSES_KEY, JSON.stringify(courses));
+    } catch (e) {
+      if (!storageWarned) {
+        storageWarned = true;
+        showToast('手机空间不够了，这次没能保存');
+      }
+    }
+  }
+
+  /* ---------------- misc helpers ---------------- */
+  function uid() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') return window.crypto.randomUUID();
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function tasksOn(key) { return tasks.filter(function (t) { return t.date === key; }); }
+  function findTask(id) { return tasks.find(function (t) { return t.id === id; }) || null; }
+  function vibrate(ms) {
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {}
+  }
+  function bridgeAvailable(name) {
+    return !!(window.AndroidApp && typeof window.AndroidApp[name] === 'function');
+  }
+
+  /* ---------------- theme ---------------- */
+  function resolvedDark() {
+    return prefs.theme === 'dark' || (prefs.theme === 'system' && systemDark && systemDark.matches);
+  }
+  function applyTheme() {
+    const dark = resolvedDark();
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    metaTheme.setAttribute('content', dark ? '#121611' : '#f5f1e8');
+    if (bridgeAvailable('setChrome')) {
+      try { window.AndroidApp.setChrome(dark); } catch (e) {}
+    }
+    const seg = sheet.querySelectorAll('[data-theme-choice]');
+    for (const b of seg) b.classList.toggle('active', b.getAttribute('data-theme-choice') === prefs.theme);
+  }
+
+  /* ---------------- rendering ---------------- */
+  function renderAll() {
+    renderHeader();
+    renderWeek();
+    renderExam();
+    renderCourses();
+    renderCarry();
+    renderTasks();
+    updateViewportHeight();
+  }
+
+  function daysUntilDate(key) {
+    const today = parseKey(todayKey());
+    const target = parseKey(key);
+    const a = Date.UTC(today.getFullYear(), today.getMonth(), today.getDate());
+    const b = Date.UTC(target.getFullYear(), target.getMonth(), target.getDate());
+    return Math.round((b - a) / 86400000);
+  }
+  function examDateText(key) {
+    const d = parseKey(key);
+    if (d.getFullYear() !== new Date().getFullYear()) return fullDateLabel(key);
+    return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+  }
+  function renderExam() {
+    const k = prefs.kaoyan;
+    if (!k) { examWrap.innerHTML = ''; return; }
+    const days = daysUntilDate(k.date);
+    let copy = '';
+    let count = '';
+    if (days > 0) {
+      copy = '<span class="exam-pre">距离</span><b class="exam-school">' + escapeHtml(k.school) + '</b><span class="exam-post">还有</span>';
+      count = '<span class="exam-count"><b>' + days + '</b><span>天</span></span>';
+    } else if (days === 0) {
+      copy = '<b class="exam-school">' + escapeHtml(k.school) + '</b><span class="exam-post">今天考试</span>';
+      count = '<span class="exam-count today">加油</span>';
+    } else {
+      copy = '<b class="exam-school">' + escapeHtml(k.school) + '</b><span class="exam-post">考试已结束</span>';
+    }
+    const aria = '考研目标：' + k.school + '，考试日期 ' + fullDateLabel(k.date) + (days > 0 ? '，还有 ' + days + ' 天' : (days === 0 ? '，今天考试' : '，考试已结束'));
+    examWrap.innerHTML =
+      '<div class="exam-wrap">' +
+        '<button class="exam-card" id="examCard" type="button" aria-label="' + escapeHtml(aria) + '">' +
+          '<span class="exam-icon" aria-hidden="true">' +
+            '<svg width="19" height="19" viewBox="0 0 24 24" fill="none">' +
+              '<path d="M3 9l9-4.6L21 9l-9 4.6L3 9z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
+              '<path d="M7 11.3V16c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-4.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+              '<path d="M21 9v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+            '</svg>' +
+          '</span>' +
+          '<span class="exam-copy">' + copy + '</span>' +
+          count +
+          '<span class="exam-chev" aria-hidden="true">' +
+            '<svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</span>' +
+        '</button>' +
+      '</div>';
+  }
+
+  function renderHeader() {
+    const d = parseKey(selected);
+    const today = todayKey();
+    dateTitle.textContent = (d.getMonth() + 1) + '月' + d.getDate() + '日';
+    weekday.textContent = WEEK_CN[d.getDay()] === undefined ? '' : '星期' + WEEK_CN[d.getDay()];
+    if (d.getFullYear() !== new Date().getFullYear()) {
+      weekday.textContent = d.getFullYear() + '年 · ' + weekday.textContent;
+    }
+    eyebrow.textContent = selected === today ? 'TODAY' : (selected > today ? 'PLAN' : 'PAST');
+    backToday.hidden = selected === today;
+    datePicker.value = selected;
+    datePicker.min = '2000-01-01';
+    datePicker.max = '2099-12-31';
+
+    const list = tasksOn(selected);
+    const done = list.filter(function (t) { return t.done; }).length;
+    const total = list.length;
+    const remaining = total - done;
+    const ratio = total ? done / total : 0;
+    if (ratio <= 0) {
+      ringFill.style.opacity = '0';
+      ringFill.removeAttribute('stroke-dasharray');
+    } else if (ratio >= 0.999) {
+      ringFill.style.opacity = '1';
+      ringFill.removeAttribute('stroke-dasharray');
+    } else {
+      ringFill.style.opacity = '1';
+      ringFill.setAttribute('stroke-dasharray', (RING_C * ratio).toFixed(2) + ' ' + RING_C.toFixed(2));
+    }
+    ringText.innerHTML = String(done) + '<span>/' + String(total) + '</span>';
+    ring.setAttribute('aria-label', '已完成 ' + done + ' 项，共 ' + total + ' 项');
+
+    if (total === 0) {
+      const allClassCount = courses.filter(function (c) { return c.date === selected; }).length;
+      const classCount = coursesForDate(selected).length;
+      if (classCount > 0) {
+        subline.textContent = selected === today ? '今天有 ' + classCount + ' 节课' : '这天有 ' + classCount + ' 节课';
+      } else if (selected === today && allClassCount > 0) {
+        subline.textContent = '今天的课都上完了';
+      } else {
+        subline.textContent = selected === today ? '今天想做点什么' : '这一天还没有任务';
+      }
+    } else if (remaining === 0) {
+      subline.textContent = selected === today ? '都完成了，今天辛苦了' : '都完成了，辛苦了';
+    } else if (remaining === total) {
+      subline.innerHTML = (selected === today ? '今天有 ' : '这天有 ') + '<b>' + total + ' 件小事</b>';
+    } else {
+      subline.innerHTML = '还有 <b>' + remaining + ' 件小事</b>，慢慢来';
+    }
+
+    const isToday = selected === today;
+    taskInput.placeholder = isToday ? '添加今天要做的事' : (selected > today ? '为这一天安排一件事' : '补记这一天的一件事');
+  }
+
+  function renderWeek() {
+    const start = startOfWeek(selected);
+    const today = todayKey();
+    const frag = document.createDocumentFragment();
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const key = keyOf(d);
+      const dayTasks = tasksOn(key);
+      const hasTasks = dayTasks.length > 0;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'day' + (key === selected ? ' sel' : '') + (key === today ? ' today' : '');
+      btn.dataset.date = key;
+      btn.setAttribute('aria-label', fullDateLabel(key) + ' 星期' + WEEK_CN[d.getDay()] + (hasTasks ? '，' + dayTasks.length + ' 项任务' : '，无任务'));
+      if (key === selected) btn.setAttribute('aria-current', 'date');
+      btn.innerHTML = '<span class="wd">' + WEEK_CN[d.getDay()] + '</span>' +
+                      '<span class="dnum">' + d.getDate() + '</span>' +
+                      (hasTasks ? '<span class="dot"></span>' : '');
+      frag.appendChild(btn);
+    }
+    week.innerHTML = '';
+    week.appendChild(frag);
+  }
+
+  function renderCarry() {
+    const today = todayKey();
+    if (selected !== today) { carryWrap.innerHTML = ''; return; }
+    const y = addDays(today, -1);
+    const carry = tasks.filter(function (t) { return t.date === y && !t.done; });
+    if (!carry.length) { carryWrap.innerHTML = ''; return; }
+    carryWrap.innerHTML =
+      '<div class="banner">' +
+        '<span class="bicon" aria-hidden="true">' +
+          '<svg width="16" height="16" viewBox="0 0 24 24" fill="none">' +
+            '<path d="M12 8v5M12 17h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+            '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>' +
+          '</svg>' +
+        '</span>' +
+        '<span class="txt">昨天还有 <b>' + carry.length + ' 件</b>没完成</span>' +
+        '<button type="button" id="carryBtn">移到今天</button>' +
+      '</div>';
+    const btn = $('carryBtn');
+    if (btn) btn.addEventListener('click', carryOver);
+  }
+
+  function taskRow(t) {
+    const priority = cleanPriority(t.priority);
+    let priorityTag = '';
+    if (priority != null) {
+      const tone = priority === 1 ? 1 : (priority <= 3 ? 2 : (priority <= 9 ? 3 : 4));
+      priorityTag = '<span class="prio prio-' + tone + '" aria-label="优先级 ' + priority + '" title="优先级 ' + priority + '">' + priority + '</span>';
+    }
+    return '<div class="task' + (t.done ? ' done' : '') + (t.id === highlightId ? ' is-new' : '') + '" data-id="' + escapeHtml(t.id) + '">' +
+      '<button class="cb" type="button" role="checkbox" aria-checked="' + (t.done ? 'true' : 'false') + '" aria-label="' + (t.done ? '标记未完成：' : '完成：') + escapeHtml(t.text) + '" data-act="toggle">' +
+        '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 6.9" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+      '</button>' +
+      '<button class="txt" type="button" data-act="edit" aria-label="编辑任务：' + escapeHtml(t.text) + '">' + escapeHtml(t.text) + '</button>' +
+      priorityTag +
+      (t.done ? '<button class="restore" type="button" data-act="restore" aria-label="恢复为未完成：' + escapeHtml(t.text) + '">恢复</button>' : '') +
+      '<button class="more" type="button" data-act="menu" aria-label="更多操作：' + escapeHtml(t.text) + '">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>' +
+      '</button>' +
+    '</div>';
+  }
+
+  function renderTasks() {
+    const list = tasksOn(selected);
+    const pending = list.filter(function (t) { return !t.done; })
+      .sort(function (a, b) {
+        const pa = cleanPriority(a.priority);
+        const pb = cleanPriority(b.priority);
+        const ra = pa == null ? Number.MAX_SAFE_INTEGER : pa;
+        const rb = pb == null ? Number.MAX_SAFE_INTEGER : pb;
+        return ra - rb || a.createdAt - b.createdAt;
+      });
+    const done = list.filter(function (t) { return t.done; })
+      .sort(function (a, b) { return (b.doneAt || 0) - (a.doneAt || 0); });
+
+    listHead.innerHTML = list.length
+      ? '<div class="list-head"><span class="label">待完成</span><span class="count">' + pending.length + ' / ' + list.length + '</span></div>'
+      : '';
+
+    let html = '';
+    if (pending.length) {
+      html += pending.map(taskRow).join('');
+      taskArea.innerHTML = html;
+    } else if (!list.length) {
+      taskArea.innerHTML = emptyState('no-task', selected === todayKey());
+    } else {
+      taskArea.innerHTML = emptyState('all-done', selected === todayKey());
+    }
+
+    if (done.length) {
+      const open = doneOpen;
+      doneArea.innerHTML =
+        '<button class="done-head' + (open ? ' open' : '') + '" type="button" id="doneToggle" aria-expanded="' + (open ? 'true' : 'false') + '">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+            '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/>' +
+            '<path d="M8.5 12.2l2.4 2.4 4.7-4.9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>' +
+          '已完成 ' + done.length + ' 件' +
+          '<span class="done-action">' + (open ? '收起' : '展开') + '</span>' +
+          '<span class="chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 10l4 4 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '</button>' +
+        (open ? '<div class="done-list">' + done.map(taskRow).join('') + '</div>' : '');
+    } else {
+      doneArea.innerHTML = '';
+    }
+  }
+
+  function emptyState(kind, isToday) {
+    const allDone = kind === 'all-done';
+    return '<div class="empty">' +
+      '<svg class="art" viewBox="0 0 64 64" fill="none" aria-hidden="true">' +
+        '<circle cx="32" cy="31" r="12.5" stroke="currentColor" stroke-width="1.6"/>' +
+        (allDone
+          ? '<path d="M26 31.5l4 4 8-8.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
+          : '<path d="M32 9v4M32 50v4M9 31h4M51 31h4M15.5 14.5l3 3M45.5 45.5l3 3M48.5 14.5l-3 3M18.5 45.5l-3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>') +
+      '</svg>' +
+      '<h2>' + (allDone ? (isToday ? '今天的都完成了' : '这一天的都完成了') : '这里还很安静') + '</h2>' +
+      '<p>' + (allDone ? (isToday ? '去歇一会儿吧，今天已经很好了' : '去歇一会儿吧，已经做得很好了') : '把想做的事写下来，一件就够') + '</p>' +
+    '</div>';
+  }
+
+  /* ---------------- task actions ---------------- */
+  function addTask(text) {
+    const t = String(text || '').replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
+    if (!t) return;
+    const task = {
+      id: uid(),
+      text: t,
+      date: selected,
+      done: false,
+      priority: null,
+      createdAt: Date.now(),
+      doneAt: null
+    };
+    tasks.push(task);
+    saveTasks();
+    highlightId = task.id;
+    doneOpen = false;
+    renderAll();
+    setTimeout(function () {
+      const row = Array.prototype.find.call(taskArea.querySelectorAll('.task'), function (el) {
+        return el.dataset.id === task.id;
+      });
+      if (row) {
+        row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        row.classList.remove('is-new');
+      }
+      highlightId = null;
+    }, 60);
+    taskInput.value = '';
+    updateAddButton();
+    taskInput.focus({ preventScroll: true });
+    if (selected !== todayKey()) showToast('已记到 ' + dateLabel(selected));
+    vibrate(6);
+  }
+
+  function toggleTask(id) {
+    const t = findTask(id);
+    if (!t) return;
+    if (!t.done) {
+      openCompleteSheet(id);
+      return;
+    }
+    t.done = false;
+    t.doneAt = null;
+    saveTasks();
+    renderAll();
+    vibrate(6);
+  }
+
+  function pickEncouragement() {
+    let phrase = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+    if (ENCOURAGEMENTS.length > 1) {
+      let guard = 0;
+      while (phrase === lastEncouragement && guard < 8) {
+        phrase = ENCOURAGEMENTS[Math.floor(Math.random() * ENCOURAGEMENTS.length)];
+        guard++;
+      }
+    }
+    lastEncouragement = phrase;
+    return phrase;
+  }
+
+  function openCompleteSheet(id) {
+    const t = findTask(id);
+    if (!t || t.done) return;
+    sheetContext = { type: 'complete', id: id };
+    openSheet(
+      '<div class="complete-hero">' +
+        '<div class="complete-art" aria-hidden="true">' +
+          '<svg width="76" height="76" viewBox="0 0 76 76" fill="none">' +
+            '<circle class="art-soft" cx="38" cy="38" r="34" fill="currentColor"/>' +
+            '<path class="art-rays" d="M38 1v5M38 70v5M1 38h5M70 38h5M11.8 11.8l3.6 3.6M60.6 60.6l3.6 3.6M64.2 11.8l-3.6 3.6M15.4 60.6l-3.6 3.6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+            '<circle class="art-solid" cx="38" cy="38" r="22" fill="currentColor"/>' +
+            '<path class="art-check" d="M28 38.5l6.2 6.2L48.5 30" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '</svg>' +
+        '</div>' +
+        '<h2 class="complete-title">完成这一件</h2>' +
+        '<p class="complete-note">' + escapeHtml(pickEncouragement()) + '</p>' +
+        '<div class="complete-task">' + escapeHtml(t.text) + '</div>' +
+      '</div>' +
+      '<div class="complete-actions">' +
+        '<button class="btn btn-ghost" type="button" data-action="cancel-complete" data-autofocus>取消完成</button>' +
+        '<button class="btn btn-primary" type="button" data-action="confirm-complete">确定完成</button>' +
+      '</div>' +
+      '<p class="complete-hint">确定后也能在“已完成”里随时恢复</p>'
+    );
+  }
+
+  function confirmComplete() {
+    const ctx = sheetContext;
+    if (!ctx || !ctx.id) return;
+    const t = findTask(ctx.id);
+    if (!t) { closeSheet(); return; }
+    if (!t.done) {
+      t.done = true;
+      t.doneAt = Date.now();
+      doneOpen = true;
+      saveTasks();
+      closeSheet();
+      renderAll();
+      vibrate(12);
+      showToast('完成一件，真棒', '撤销', function () {
+        const cur = findTask(t.id);
+        if (cur && cur.done) {
+          cur.done = false;
+          cur.doneAt = null;
+          saveTasks();
+          renderAll();
+        }
+      });
+    } else {
+      closeSheet();
+    }
+  }
+
+  function carryOver() {
+    const today = todayKey();
+    const y = addDays(today, -1);
+    const carry = tasks.filter(function (t) { return t.date === y && !t.done; });
+    if (!carry.length) return;
+    const moved = carry.map(function (t) { return { task: t, from: t.date }; });
+    for (const t of carry) t.date = today;
+    saveTasks();
+    renderAll();
+    showToast('已把 ' + carry.length + ' 件移到今天', '撤销', function () {
+      for (const m of moved) m.task.date = m.from;
+      saveTasks();
+      renderAll();
+    });
+  }
+
+  function moveTaskTomorrow(id) {
+    const t = findTask(id);
+    if (!t) return;
+    const from = t.date;
+    t.date = addDays(t.date, 1);
+    saveTasks();
+    closeSheet();
+    renderAll();
+    showToast('已移到' + (t.date === addDays(todayKey(), 1) ? '明天' : dateLabel(t.date)), '撤销', function () {
+      t.date = from;
+      saveTasks();
+      renderAll();
+    });
+  }
+
+  function deleteTask(id) {
+    const idx = tasks.findIndex(function (t) { return t.id === id; });
+    if (idx < 0) return;
+    const removed = tasks[idx];
+    tasks.splice(idx, 1);
+    saveTasks();
+    closeSheet();
+    renderAll();
+    showToast('已删除', '撤销', function () {
+      if (!findTask(removed.id)) tasks.splice(Math.min(idx, tasks.length), 0, removed);
+      saveTasks();
+      renderAll();
+    });
+  }
+
+  function clearCompleted() {
+    const removed = tasks.filter(function (t) { return t.done; });
+    if (!removed.length) {
+      closeSheet();
+      showToast('暂时还没有已完成的任务');
+      return;
+    }
+    openConfirm({
+      title: '清理已完成任务',
+      message: '会清理所有日期下已完成的 ' + removed.length + ' 件任务，清理后还能撤销',
+      confirmLabel: '清理',
+      danger: true,
+      onConfirm: function () {
+        tasks = tasks.filter(function (t) { return !t.done; });
+        saveTasks();
+        closeSheet();
+        renderAll();
+        showToast('已清理 ' + removed.length + ' 件', '撤销', function () {
+          tasks = tasks.concat(removed);
+          saveTasks();
+          renderAll();
+        });
+      }
+    });
+  }
+
+  function openKaoyanSheet() {
+    sheetContext = { type: 'kaoyan' };
+    const k = prefs.kaoyan;
+    const days = k ? daysUntilDate(k.date) : null;
+    const status = k
+      ? (days > 0 ? '距离考试还有 ' + days + ' 天' : (days === 0 ? '今天就是考试日' : '目标日期已过，可以更新'))
+      : '';
+    openSheet(
+      '<div class="sheet-head"><h2>考研目标</h2><button class="sheet-close" type="button" data-action="close" aria-label="关闭" data-autofocus>' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</button></div>' +
+      (k ? '<p class="sheet-note" style="margin:0 0 2px">' + status + '</p>' : '') +
+      '<form id="kaoyanForm" novalidate>' +
+        '<div class="field">' +
+          '<label class="field-label" for="schoolInput">梦校</label>' +
+          '<input class="form-field" id="schoolInput" type="text" maxlength="30" placeholder="比如：北京大学" autocomplete="off" value="' + (k ? escapeHtml(k.school) : '') + '">' +
+        '</div>' +
+        '<div class="field">' +
+          '<label class="field-label" for="examDateInput">考试时间</label>' +
+          '<input class="form-field" id="examDateInput" type="date" min="' + todayKey() + '" value="' + (k ? k.date : '') + '">' +
+        '</div>' +
+        '<p class="sheet-note">设置后，首页会多一个倒计时陪着你</p>' +
+        '<div class="form-actions">' +
+          '<button class="btn btn-ghost" type="button" data-action="close">取消</button>' +
+          '<button class="btn btn-primary" type="submit">保存</button>' +
+        '</div>' +
+      '</form>' +
+      (k ? '<button class="clear-target" type="button" data-action="clear-kaoyan">清除考研目标</button>' : '')
+    );
+  }
+
+  function saveKaoyan(schoolValue, dateValue) {
+    const school = String(schoolValue || '').replace(/\s+/g, ' ').trim().slice(0, 30);
+    const date = String(dateValue || '');
+    if (!school) {
+      showToast('先写下你的梦校');
+      const input = $('schoolInput');
+      if (input) input.focus({ preventScroll: true });
+      return;
+    }
+    if (!isValidDateKey(date)) {
+      showToast('选择考试时间');
+      const input = $('examDateInput');
+      if (input) input.focus({ preventScroll: true });
+      return;
+    }
+    if (date < todayKey()) {
+      showToast('考试时间不能早于今天');
+      const input = $('examDateInput');
+      if (input) input.focus({ preventScroll: true });
+      return;
+    }
+    prefs.kaoyan = { school: school, date: date };
+    savePrefs();
+    closeSheet();
+    renderAll();
+    showToast('目标已记下，朝着它走');
+  }
+
+  function clearKaoyan() {
+    if (!prefs.kaoyan) return;
+    openConfirm({
+      title: '清除考研目标',
+      message: '清除后，首页就没有梦校和倒计时了',
+      confirmLabel: '清除',
+      danger: true,
+      onConfirm: function () {
+        prefs.kaoyan = null;
+        savePrefs();
+        closeSheet();
+        renderAll();
+        showToast('已清除考研目标');
+      }
+    });
+  }
+
+  /* ---------------- selection / navigation ---------------- */
+  function selectDate(key) {
+    if (!isValidDateKey(key)) return;
+    selected = key;
+    doneOpen = false;
+    renderAll();
+    scroll.scrollTop = 0;
+    dateInputBlur();
+  }
+  function dateInputBlur() {
+    try { datePicker.blur(); } catch (e) {}
+  }
+
+  /* ---------------- sheet ---------------- */
+  function openTaskMenu(id) {
+    const t = findTask(id);
+    if (!t) return;
+    sheetContext = { type: 'task', id: id };
+    openSheet(
+      '<div class="sheet-head"><h2>任务</h2><button class="sheet-close" type="button" data-action="close" aria-label="关闭">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</button></div>' +
+      '<p class="sheet-task">' + escapeHtml(t.text) + '</p>' +
+      '<div style="border-bottom:1px solid var(--line)"></div>' +
+      '<button class="option" type="button" data-action="edit">' +
+        '<span class="oicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 7.5l3 3" stroke="currentColor" stroke-width="1.6"/></svg></span>' +
+        '编辑任务</button>' +
+      '<button class="option" type="button" data-action="tomorrow">' +
+        '<span class="oicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17M12 13v5M9.5 15.5L12 18l2.5-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '移到明天</button>' +
+      '<button class="option danger" type="button" data-action="delete">' +
+        '<span class="oicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9.5 7V4.8c0-.7.5-1.3 1.2-1.3h2.6c.7 0 1.2.6 1.2 1.3V7M6.5 7l.8 12.2c0 .7.6 1.3 1.3 1.3h6.8c.7 0 1.3-.6 1.3-1.3L17.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>' +
+        '删除任务</button>'
+    );
+  }
+
+  function openEditSheet(id) {
+    const t = findTask(id);
+    if (!t) return;
+    sheetContext = { type: 'edit', id: id };
+    const priority = cleanPriority(t.priority);
+    openSheet(
+      '<div class="sheet-head"><h2>编辑任务</h2><button class="sheet-close" type="button" data-action="close" aria-label="关闭">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</button></div>' +
+      '<form id="editForm">' +
+        '<input class="form-field" id="editInput" type="text" maxlength="120" value="' + escapeHtml(t.text) + '" aria-label="任务内容" data-autofocus>' +
+        '<div class="field">' +
+          '<div class="field-head"><label class="field-label" for="priorityInput">优先级</label><span class="field-optional">可选</span></div>' +
+          '<div class="prio-control">' +
+            '<button class="prio-step" type="button" data-prio-step="-1" aria-label="优先级数字减一"' + (priority == null || priority <= 1 ? ' disabled' : '') + '>' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+            '</button>' +
+            '<input class="prio-value" id="priorityInput" type="number" inputmode="numeric" min="1" max="999" step="1" placeholder="—" value="' + (priority == null ? '' : priority) + '" aria-label="优先级数字">' +
+            '<button class="prio-step" type="button" data-prio-step="1" aria-label="优先级数字加一">' +
+              '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+            '</button>' +
+          '</div>' +
+          '<span class="prio-hint">数字越小越靠前；留空则排在最后</span>' +
+        '</div>' +
+        '<div class="form-actions">' +
+          '<button class="btn btn-ghost" type="button" data-action="close">取消</button>' +
+          '<button class="btn btn-primary" type="submit">保存</button>' +
+        '</div>' +
+      '</form>'
+    );
+    const input = $('editInput');
+    if (input) {
+      setTimeout(function () {
+        input.focus({ preventScroll: true });
+        input.select();
+      }, 120);
+    }
+    syncPriorityStepper();
+  }
+
+  function syncPriorityStepper() {
+    const input = $('priorityInput');
+    if (!input) return;
+    const minus = sheet.querySelector('[data-prio-step="-1"]');
+    const plus = sheet.querySelector('[data-prio-step="1"]');
+    const raw = String(input.value).trim();
+    const n = Number(raw);
+    const hasValue = raw !== '' && Number.isFinite(n);
+    if (minus) minus.disabled = !hasValue || n <= 1;
+    if (plus) plus.disabled = hasValue && n >= 999;
+  }
+
+  function openSettings() {
+    sheetContext = { type: 'settings' };
+    const k = prefs.kaoyan;
+    let examSub = '梦校与考试时间';
+    if (k) examSub = k.school + ' · ' + examDateText(k.date);
+    const courseSub = courses.length ? '已导入 ' + courses.length + ' 节' : '导入 .ics 课表';
+    openSheet(
+      '<div class="sheet-head"><h2>设置</h2><button class="sheet-close" type="button" data-action="close" aria-label="关闭">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</button></div>' +
+      '<div class="section-label">外观</div>' +
+      '<div class="segment" role="group" aria-label="外观">' +
+        '<button type="button" data-theme-choice="system">跟随系统</button>' +
+        '<button type="button" data-theme-choice="light">浅色</button>' +
+        '<button type="button" data-theme-choice="dark">深色</button>' +
+      '</div>' +
+      '<div class="section-label">学习</div>' +
+      '<button class="option" type="button" data-action="timetable">' +
+        '<span class="oicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>' +
+        '课程表<span class="sub">' + escapeHtml(courseSub) + '</span></button>' +
+      '<div class="section-label">考研</div>' +
+      '<button class="option" type="button" data-action="kaoyan">' +
+        '<span class="oicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-4.6L21 9l-9 4.6L3 9z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 11.3V16c0 1.4 2.2 2.6 5 2.6s5-1.2 5-2.6v-4.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M21 9v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>' +
+        '考研目标<span class="sub">' + escapeHtml(examSub) + '</span></button>' +
+      '<div class="section-label">数据</div>' +
+      '<button class="option" type="button" data-action="export">' +
+        '<span class="oicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 4v11M8 11l4 4 4-4M5 19h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '导出备份<span class="sub">' + tasks.length + ' 条</span></button>' +
+      '<button class="option" type="button" data-action="import">' +
+        '<span class="oicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M12 16V5M8 9l4-4 4 4M5 19h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+        '导入备份<span class="sub">会替换现有任务</span></button>' +
+      '<button class="option danger" type="button" data-action="clear-done">' +
+        '<span class="oicon"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9.5 7V4.8c0-.7.5-1.3 1.2-1.3h2.6c.7 0 1.2.6 1.2 1.3V7M6.5 7l.8 12.2c0 .7.6 1.3 1.3 1.3h6.8c.7 0 1.3-.6 1.3-1.3L17.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>' +
+        '清理已完成</button>' +
+      '<div class="settings-meta">' +
+        '<div class="settings-brand"><span class="mini-logo"><svg width="12" height="12" viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.2 4.2L19 6.9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>今日事 v1.2</div>' +
+        '<div>' + tasks.length + ' 条小事 · 只存在这里</div>' +
+      '</div>' +
+      '<p class="sheet-note">轻点圆圈完成 · 点文字编辑 · 右侧“···”移动或删除<br>换手机或清数据前，记得先备份</p>'
+    );
+    applyTheme();
+    // No autofocus for settings, keeps the sheet calm.
+    const closeBtn = sheet.querySelector('[data-action="close"]');
+    if (closeBtn) setTimeout(function () { closeBtn.focus({ preventScroll: true }); }, 120);
+  }
+
+  function openConfirm(opts) {
+    sheetContext = { type: 'confirm', cb: opts.onConfirm };
+    openSheet(
+      '<div class="sheet-head"><h2>' + escapeHtml(opts.title) + '</h2><button class="sheet-close" type="button" data-action="close" aria-label="关闭">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</button></div>' +
+      '<p class="confirm-text">' + escapeHtml(opts.message) + '</p>' +
+      '<div class="form-actions">' +
+        '<button class="btn btn-ghost" type="button" data-action="close">取消</button>' +
+        '<button class="btn ' + (opts.danger ? 'btn-danger' : 'btn-primary') + '" type="button" data-action="confirm">' + escapeHtml(opts.confirmLabel || '确定') + '</button>' +
+      '</div>'
+    );
+    setTimeout(function () {
+      const b = sheet.querySelector('[data-action="confirm"]');
+      if (b) b.focus({ preventScroll: true });
+    }, 150);
+  }
+
+  function openSheet(html) {
+    const already = sheetOpen;
+    if (!already) {
+      lastFocus = document.activeElement;
+      sheet.hidden = false;
+      scrim.hidden = false;
+      app.inert = true;
+      app.setAttribute('aria-hidden', 'true');
+      requestAnimationFrame(function () {
+        scrim.classList.add('show');
+        sheet.classList.add('show');
+      });
+    }
+    sheet.innerHTML = '<div class="sheet-grab"></div>' + html;
+    sheetOpen = true;
+    clearTimeout(closeTimer);
+    if (already) {
+      sheet.scrollTop = 0;
+    }
+    const auto = sheet.querySelector('[data-autofocus]');
+    if (auto) {
+      setTimeout(function () {
+        if (!sheetOpen) return;
+        auto.focus({ preventScroll: true });
+      }, already ? 30 : 140);
+    }
+  }
+
+  function closeSheet() {
+    if (!sheetOpen) return;
+    sheetOpen = false;
+    sheetContext = null;
+    sheet.classList.remove('show');
+    scrim.classList.remove('show');
+    app.inert = false;
+    app.removeAttribute('aria-hidden');
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(function () {
+      sheet.hidden = true;
+      scrim.hidden = true;
+      sheet.innerHTML = '';
+    }, 310);
+    if (lastFocus && document.contains(lastFocus)) {
+      try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
+    }
+    lastFocus = null;
+  }
+
+  function chooseTheme(mode) {
+    if (['system', 'light', 'dark'].indexOf(mode) < 0) return;
+    prefs.theme = mode;
+    savePrefs();
+    applyTheme();
+    vibrate(4);
+  }
+
+  /* ---------------- timetable ---------------- */
+  function unfoldICS(text) {
+    return String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n').replace(/\n[ \t]/g, '');
+  }
+  function decodeICSText(value) {
+    return String(value || '')
+      .replace(/\\n/gi, '\n')
+      .replace(/\\,/g, ',')
+      .replace(/\\;/g, ';')
+      .replace(/\\\\/g, '\\');
+  }
+  function parseICSDateTime(value) {
+    const m = /^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})?(Z)?$/.exec(String(value || '').trim());
+    if (!m) return null;
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const d = Number(m[3]);
+    const hh = Number(m[4]);
+    const mm = Number(m[5]);
+    if (mo < 1 || mo > 12 || d < 1 || d > 31 || hh > 23 || mm > 59) return null;
+    if (m[7] === 'Z') {
+      const dt = new Date(Date.UTC(y, mo - 1, d, hh, mm, 0));
+      if (isNaN(dt.getTime())) return null;
+      const date = keyOf(dt);
+      return isValidDateKey(date) ? { date: date, time: pad(dt.getHours()) + ':' + pad(dt.getMinutes()) } : null;
+    }
+    const date = m[1] + '-' + m[2] + '-' + m[3];
+    return isValidDateKey(date) ? { date: date, time: pad(hh) + ':' + pad(mm) } : null;
+  }
+  function parseICSDescription(description) {
+    const fields = {};
+    for (const part of decodeICSText(description).split(' | ')) {
+      const idx = part.indexOf(':');
+      if (idx <= 0) continue;
+      const key = part.slice(0, idx).trim();
+      const value = part.slice(idx + 1).trim();
+      if (key && !(key in fields)) fields[key] = value;
+    }
+    return fields;
+  }
+  function parseICSEvents(text) {
+    const lines = unfoldICS(text).split('\n');
+    const rawEvents = [];
+    let current = null;
+    let alarmDepth = 0;
+    for (const rawLine of lines) {
+      const line = rawLine.trim();
+      const upper = line.toUpperCase();
+      if (upper === 'BEGIN:VEVENT') {
+        current = { props: {} };
+        alarmDepth = 0;
+        continue;
+      }
+      if (!current) continue;
+      if (upper === 'BEGIN:VALARM') { alarmDepth++; continue; }
+      if (upper === 'END:VALARM') { alarmDepth = Math.max(0, alarmDepth - 1); continue; }
+      if (upper === 'END:VEVENT') { rawEvents.push(current); current = null; continue; }
+      if (alarmDepth) continue;
+      const idx = line.indexOf(':');
+      if (idx <= 0) continue;
+      const left = line.slice(0, idx);
+      const value = line.slice(idx + 1);
+      const key = left.split(';')[0].toUpperCase();
+      if (!Object.prototype.hasOwnProperty.call(current.props, key)) {
+        current.props[key] = { value: value, params: left };
+      }
+    }
+
+    const out = [];
+    for (const ev of rawEvents) {
+      const p = ev.props;
+      if (!p.SUMMARY || !p.DTSTART) continue;
+      if (p.STATUS && String(p.STATUS.value).toUpperCase() === 'CANCELLED') continue;
+      const start = parseICSDateTime(p.DTSTART.value);
+      if (!start) continue;
+      const end = p.DTEND ? parseICSDateTime(p.DTEND.value) : null;
+      let endTime = end && end.date === start.date ? end.time : start.time;
+      if (endTime < start.time) endTime = start.time;
+      const fields = parseICSDescription(p.DESCRIPTION ? p.DESCRIPTION.value : '');
+      const originalTitle = decodeICSText(p.SUMMARY.value).replace(/\s+/g, ' ').trim();
+      if (!originalTitle) continue;
+      let title = originalTitle;
+      let type = fields['类型'] || '';
+      const prefix = /^\[([^\]]+)\]\s*/.exec(title);
+      if (prefix) {
+        if (!type) type = prefix[1].trim();
+        title = title.slice(prefix[0].length).trim();
+      }
+      title = title.replace(/\s*[（(]补[^）)]*[）)]\s*$/, '').trim();
+      if (!title) title = originalTitle;
+      const uid = p.UID ? decodeICSText(p.UID.value) : '';
+      const location = p.LOCATION ? decodeICSText(p.LOCATION.value).replace(/\s+/g, ' ').trim() : '';
+      const c = cleanCourse({
+        id: 'c' + hashString((uid || title) + '|' + start.date + '|' + start.time),
+        uid: uid,
+        title: title,
+        date: start.date,
+        start: start.time,
+        end: endTime,
+        location: location,
+        teacher: fields['教师'] || '',
+        weeks: fields['周次'] || '',
+        periods: fields['节次'] || '',
+        type: type || '课程',
+        code: fields['课程号'] || '',
+        note: fields['补课说明'] || ''
+      });
+      if (c) out.push(c);
+    }
+    return cleanCourseList(out);
+  }
+  function courseColor(title) {
+    let h = 0;
+    const s = String(title || '');
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return COURSE_COLORS[h % COURSE_COLORS.length];
+  }
+  function timeToMinutes(value) {
+    const m = /^(\d{2}):(\d{2})$/.exec(String(value || ''));
+    if (!m) return 0;
+    return Number(m[1]) * 60 + Number(m[2]);
+  }
+  function coursesForDate(key) {
+    const isToday = key === todayKey();
+    const now = new Date();
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    return courses.filter(function (c) {
+      if (c.date !== key) return false;
+      if (isToday && nowMinutes >= timeToMinutes(c.end || c.start)) return false;
+      return true;
+    }).sort(function (a, b) { return a.start.localeCompare(b.start); });
+  }
+  function courseTypeClass(type) {
+    if (type === '考试') return 'exam';
+    if (type === '调休补课') return 'makeup';
+    return '';
+  }
+  function courseMeta(course) {
+    return [course.location, course.teacher].filter(Boolean).join(' · ') || course.weeks || ' ';
+  }
+  function courseRow(course) {
+    const tag = course.type && course.type !== '课程'
+      ? '<span class="course-tag ' + courseTypeClass(course.type) + '">' + escapeHtml(course.type) + '</span>'
+      : '';
+    return '<button class="course-item" type="button" data-course-id="' + escapeHtml(course.id) + '" style="--cc:' + courseColor(course.title) + '">' +
+      '<span class="course-time"><b>' + course.start + '</b><span>' + course.end + '</span></span>' +
+      '<span class="course-body">' +
+        '<span class="course-title-row"><span class="course-title">' + escapeHtml(course.title) + '</span>' + tag + '</span>' +
+        '<span class="course-meta">' + escapeHtml(courseMeta(course)) + '</span>' +
+      '</span>' +
+    '</button>';
+  }
+  function renderCourses() {
+    if (!courses.length) { courseWrap.innerHTML = ''; return; }
+    const today = selected === todayKey();
+    const allDayCourses = courses.filter(function (c) { return c.date === selected; });
+    const dayCourses = coursesForDate(selected);
+    let html = '<div class="course-section">' +
+      '<div class="course-head"><span class="label">' + (today ? '今日课程' : '当天课程') + '</span>' +
+        '<button class="course-week" type="button" data-action="open-timetable">课表' +
+          '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+        '</button>' +
+      '</div>';
+    if (!dayCourses.length) {
+      let emptyText = '这一天没有课';
+      if (today) emptyText = allDayCourses.length ? '今天的课都上完了' : '今天没有课';
+      html += '<div class="course-empty">' + emptyText + '</div>';
+    } else {
+      html += '<div class="course-list">' + dayCourses.map(courseRow).join('') + '</div>';
+    }
+    html += '</div>';
+    courseWrap.innerHTML = html;
+  }
+  function ttCourseRow(course) {
+    return '<button class="tt-course" type="button" data-course-id="' + escapeHtml(course.id) + '" style="--cc:' + courseColor(course.title) + '">' +
+      '<span class="tt-time">' + course.start + '</span>' +
+      '<span class="tt-info"><b>' + escapeHtml(course.title) + '</b><span>' + escapeHtml(courseMeta(course)) + '</span></span>' +
+    '</button>';
+  }
+  function openCourseSheet(id) {
+    const c = courses.find(function (x) { return x.id === id; });
+    if (!c) return;
+    const d = parseKey(c.date);
+    const when = fullDateLabel(c.date) + ' 星期' + WEEK_CN[d.getDay()] + ' · ' + c.start + '–' + c.end;
+    const tag = c.type && c.type !== '课程'
+      ? '<span class="course-tag ' + courseTypeClass(c.type) + '">' + escapeHtml(c.type) + '</span>'
+      : '<span class="course-tag">课程</span>';
+    const rows = [];
+    if (c.location) rows.push(['地点', c.location]);
+    if (c.teacher) rows.push(['教师', c.teacher]);
+    if (c.weeks) rows.push(['周次', c.weeks]);
+    if (c.periods) rows.push(['节次', c.periods]);
+    if (c.code) rows.push(['课程号', c.code]);
+    if (c.note) rows.push(['备注', c.note]);
+    openSheet(
+      '<div class="sheet-head"><h2>课程详情</h2><button class="sheet-close" type="button" data-action="close" aria-label="关闭">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</button></div>' +
+      '<div class="course-detail">' +
+        '<div class="course-detail-top">' + tag + '</div>' +
+        '<h3>' + escapeHtml(c.title) + '</h3>' +
+        '<p class="course-detail-when">' + escapeHtml(when) + '</p>' +
+        rows.map(function (r) {
+          return '<div class="detail-row"><span class="k">' + r[0] + '</span><span class="v">' + escapeHtml(r[1]) + '</span></div>';
+        }).join('') +
+      '</div>'
+    );
+  }
+  function openTimetableIntro() {
+    openSheet(
+      '<div class="sheet-head"><h2>课程表</h2><button class="sheet-close" type="button" data-action="close" aria-label="关闭">' +
+        '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</button></div>' +
+      '<div class="timetable-intro">' +
+        '<div class="intro-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect x="3.5" y="5.5" width="17" height="15" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 3.5v4M16 3.5v4M3.5 10h17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></div>' +
+        '<h3>把课表带进来</h3>' +
+        '<p>从学校或日历应用导出 .ics 课表，导入后每天自动显示当天的课</p>' +
+        '<button class="btn btn-primary" type="button" data-action="import-timetable">选择 .ics 课表</button>' +
+        '<p class="sheet-note">课表只存在本机，不会上传</p>' +
+      '</div>'
+    );
+  }
+  function openTimetableSheet() {
+    if (!courses.length) { openTimetableIntro(); return; }
+    const start = startOfWeek(selected);
+    const days = [];
+    let total = 0;
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+      const key = keyOf(d);
+      const list = courses.filter(function (c) { return c.date === key; })
+        .sort(function (a, b) { return a.start.localeCompare(b.start); });
+      total += list.length;
+      days.push({ d: d, key: key, list: list });
+    }
+    const last = days[6].d;
+    const range = (start.getMonth() + 1) + '月' + start.getDate() + '日 – ' +
+      (last.getMonth() + 1) + '月' + last.getDate() + '日';
+    const today = todayKey();
+    let html = '<div class="sheet-head"><h2>课程表</h2><button class="sheet-close" type="button" data-action="close" aria-label="关闭">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>' +
+      '</button></div>' +
+      '<p class="timetable-range">' + range + ' · 共 ' + total + ' 节</p>';
+    for (const item of days) {
+      const d = item.d;
+      const list = item.list;
+      html += '<div class="tt-day' + (item.key === today ? ' today' : '') + '">' +
+        '<div class="tt-day-head"><span class="tt-weekday">周' + WEEK_CN[d.getDay()] + '</span>' +
+          '<span class="tt-date">' + (d.getMonth() + 1) + '月' + d.getDate() + '日</span>' +
+          '<em>' + (list.length ? list.length + ' 节' : '没课') + '</em></div>' +
+        (list.length ? '<div class="tt-courses">' + list.map(ttCourseRow).join('') + '</div>' : '') +
+      '</div>';
+    }
+    html += '<div class="tt-actions">' +
+      '<button class="btn btn-ghost" type="button" data-action="import-timetable">导入新课表</button>' +
+      '<button class="btn btn-ghost danger" type="button" data-action="clear-timetable">清除课表</button>' +
+    '</div>' +
+    '<p class="sheet-note">导入会替换现有课表 · 课表只存在本机</p>';
+    openSheet(html);
+  }
+  function importTimetable() {
+    if (bridgeAvailable('importTimetable')) {
+      try { window.AndroidApp.importTimetable(); return; } catch (e) {}
+    }
+    timetableFile.value = '';
+    timetableFile.click();
+  }
+  function handleTimetableText(text) {
+    const imported = parseICSEvents(text);
+    if (!imported.length) {
+      showToast('没有读到课程，换一个 .ics 文件试试');
+      return;
+    }
+    const first = imported[0].date;
+    const last = imported[imported.length - 1].date;
+    openConfirm({
+      title: '导入课表',
+      message: '识别到 ' + imported.length + ' 节课，从 ' + dateLabel(first) + ' 到 ' + dateLabel(last) + '，导入后会替换现有课表',
+      confirmLabel: '导入课表',
+      onConfirm: function () {
+        courses = imported;
+        saveCourses();
+        closeSheet();
+        renderAll();
+        showToast('课表已导入，共 ' + imported.length + ' 节');
+      }
+    });
+  }
+  function clearTimetable() {
+    if (!courses.length) { closeSheet(); showToast('还没有课表'); return; }
+    openConfirm({
+      title: '清除课表',
+      message: '清除后，首页的课程和本机课表都会消失',
+      confirmLabel: '清除',
+      danger: true,
+      onConfirm: function () {
+        courses = [];
+        saveCourses();
+        closeSheet();
+        renderAll();
+        showToast('课表已清除');
+      }
+    });
+  }
+
+  /* ---------------- backup ---------------- */
+  function backupPayload() {
+    return {
+      app: '今日事',
+      version: 3,
+      exportedAt: new Date().toISOString(),
+      count: tasks.length,
+      kaoyan: prefs.kaoyan,
+      courses: courses,
+      tasks: tasks
+    };
+  }
+  function exportBackup() {
+    const json = JSON.stringify(backupPayload(), null, 2);
+    const filename = '今日事备份-' + todayKey() + '.json';
+    closeSheet();
+    if (bridgeAvailable('exportBackup')) {
+      try {
+        window.AndroidApp.exportBackup(filename, json);
+        showToast('选个位置保存备份吧');
+        return;
+      } catch (e) {}
+    }
+    try {
+      const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1200);
+      showToast('备份已经保存好了');
+    } catch (e) {
+      showToast('导出没成功，再试一次吧');
+    }
+  }
+  function importBackup() {
+    closeSheet();
+    if (bridgeAvailable('importBackup')) {
+      try { window.AndroidApp.importBackup(); return; } catch (e) {}
+    }
+    importFile.value = '';
+    importFile.click();
+  }
+  function parseBackup(text) {
+    let data;
+    try {
+      data = JSON.parse(String(text || '').replace(/^\uFEFF/, ''));
+    } catch (e) {
+      return null;
+    }
+    const arr = Array.isArray(data) ? data : (data && Array.isArray(data.tasks) ? data.tasks : null);
+    if (!arr) return null;
+    const seen = Object.create(null);
+    const out = [];
+    for (const raw of arr.slice(0, MAX_TASKS)) {
+      const t = normalizeTask(raw);
+      if (!t) continue;
+      while (seen[t.id]) t.id = uid();
+      seen[t.id] = true;
+      out.push(t);
+    }
+    const hasKaoyan = data && !Array.isArray(data) && Object.prototype.hasOwnProperty.call(data, 'kaoyan');
+    const hasCourses = data && !Array.isArray(data) && Object.prototype.hasOwnProperty.call(data, 'courses');
+    return {
+      tasks: out,
+      kaoyan: hasKaoyan ? cleanKaoyan(data.kaoyan) : undefined,
+      courses: hasCourses ? cleanCourseList(data.courses) : undefined
+    };
+  }
+  function handleImportText(text) {
+    const parsed = parseBackup(text);
+    if (!parsed) {
+      showToast('这个备份文件好像打不开');
+      return;
+    }
+    const imported = parsed.tasks;
+    const extra = parsed.courses !== undefined ? '和 ' + parsed.courses.length + ' 节课' : '';
+    openConfirm({
+      title: '导入备份',
+      message: '备份里有 ' + imported.length + ' 条任务' + extra + '，导入后会覆盖这台手机上现在的数据',
+      confirmLabel: '覆盖导入',
+      onConfirm: function () {
+        tasks = imported;
+        if (parsed.kaoyan !== undefined) {
+          prefs.kaoyan = parsed.kaoyan;
+          savePrefs();
+        }
+        if (parsed.courses !== undefined) {
+          courses = parsed.courses;
+          saveCourses();
+        }
+        selected = todayKey();
+        doneOpen = false;
+        saveTasks();
+        closeSheet();
+        renderAll();
+        showToast('已导入 ' + imported.length + ' 条任务');
+      }
+    });
+  }
+
+  /* ---------------- toast ---------------- */
+  function showToast(message, actionLabel, handler) {
+    toastMsg.textContent = message;
+    toastHandler = handler || null;
+    if (actionLabel && handler) {
+      toastAction.hidden = false;
+      toastAction.textContent = actionLabel;
+    } else {
+      toastAction.hidden = true;
+      toastAction.textContent = '';
+    }
+    toast.hidden = false;
+    requestAnimationFrame(function () { toast.classList.add('show'); });
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(hideToast, handler ? 5200 : 2800);
+  }
+  function hideToast() {
+    toast.classList.remove('show');
+    clearTimeout(toastTimer);
+    setTimeout(function () {
+      if (!toast.classList.contains('show')) toast.hidden = true;
+    }, 220);
+  }
+
+  /* ---------------- viewport ---------------- */
+  function updateViewportHeight() {
+    document.documentElement.style.setProperty('--app-height', window.innerHeight + 'px');
+  }
+
+  /* ---------------- events ---------------- */
+  addForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    addTask(taskInput.value);
+  });
+  taskInput.addEventListener('input', updateAddButton);
+  function updateAddButton() {
+    addBtn.disabled = !taskInput.value.trim();
+  }
+  taskInput.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addTask(taskInput.value);
+    }
+  });
+
+  week.addEventListener('click', function (e) {
+    if (suppressWeekClick) return;
+    const btn = e.target.closest('.day');
+    if (!btn) return;
+    if (btn.dataset.date === selected) {
+      try {
+        if (typeof datePicker.showPicker === 'function') datePicker.showPicker();
+        else datePicker.click();
+      } catch (e) {}
+      return;
+    }
+    selectDate(btn.dataset.date);
+  });
+
+  // swipe week to previous / next week
+  let swipeStart = null;
+  week.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    swipeStart = { x: e.clientX, y: e.clientY, t: Date.now() };
+  });
+  week.addEventListener('pointerup', function (e) {
+    if (!swipeStart) return;
+    const dx = e.clientX - swipeStart.x;
+    const dy = e.clientY - swipeStart.y;
+    const dt = Date.now() - swipeStart.t;
+    swipeStart = null;
+    if (Math.abs(dx) > 52 && Math.abs(dx) > Math.abs(dy) * 1.4 && dt < 700) {
+      suppressWeekClick = true;
+      setTimeout(function () { suppressWeekClick = false; }, 350);
+      selectDate(addDays(selected, dx < 0 ? 7 : -7));
+    }
+  });
+  week.addEventListener('pointercancel', function () { swipeStart = null; });
+
+  datePicker.addEventListener('change', function () {
+    if (datePicker.value && isValidDateKey(datePicker.value)) {
+      selectDate(datePicker.value);
+    } else {
+      datePicker.value = selected;
+    }
+  });
+  backToday.addEventListener('click', function () { selectDate(todayKey()); });
+
+  examWrap.addEventListener('click', function (e) {
+    if (e.target.closest('#examCard')) openKaoyanSheet();
+  });
+
+  courseWrap.addEventListener('click', function (e) {
+    if (e.target.closest('[data-action="open-timetable"]')) {
+      openTimetableSheet();
+      return;
+    }
+    const item = e.target.closest('[data-course-id]');
+    if (item) openCourseSheet(item.getAttribute('data-course-id'));
+  });
+
+  taskArea.addEventListener('click', function (e) {
+    const actBtn = e.target.closest('[data-act]');
+    if (!actBtn) return;
+    const row = actBtn.closest('[data-id]');
+    if (!row) return;
+    const id = row.dataset.id;
+    const act = actBtn.getAttribute('data-act');
+    if (act === 'toggle' || act === 'restore') toggleTask(id);
+    else if (act === 'edit') openEditSheet(id);
+    else if (act === 'menu') openTaskMenu(id);
+  });
+  doneArea.addEventListener('click', function (e) {
+    const actBtn = e.target.closest('[data-act]');
+    if (actBtn) {
+      const row = actBtn.closest('[data-id]');
+      if (!row) return;
+      const id = row.dataset.id;
+      const act = actBtn.getAttribute('data-act');
+      if (act === 'toggle' || act === 'restore') toggleTask(id);
+      else if (act === 'edit') openEditSheet(id);
+      else if (act === 'menu') openTaskMenu(id);
+      return;
+    }
+    const toggle = e.target.closest('#doneToggle');
+    if (toggle) {
+      doneOpen = !doneOpen;
+      renderTasks();
+    }
+  });
+
+  settingsBtn.addEventListener('click', openSettings);
+
+  scrim.addEventListener('click', closeSheet);
+
+  sheet.addEventListener('click', function (e) {
+    const courseBtn = e.target.closest('[data-course-id]');
+    if (courseBtn) {
+      openCourseSheet(courseBtn.getAttribute('data-course-id'));
+      return;
+    }
+    const stepBtn = e.target.closest('[data-prio-step]');
+    if (stepBtn) {
+      const input = $('priorityInput');
+      if (!input) return;
+      const delta = Number(stepBtn.getAttribute('data-prio-step')) || 0;
+      const current = Number(input.value);
+      let next;
+      if (!Number.isFinite(current) || current < 1) next = 1;
+      else next = Math.round(current) + delta;
+      next = Math.min(999, Math.max(1, next));
+      input.value = String(next);
+      syncPriorityStepper();
+      return;
+    }
+    const btn = e.target.closest('[data-action], [data-theme-choice]');
+    if (!btn) return;
+    const themeChoice = btn.getAttribute('data-theme-choice');
+    if (themeChoice) { chooseTheme(themeChoice); return; }
+    const action = btn.getAttribute('data-action');
+    if (!action) return;
+    if (action === 'close') { closeSheet(); return; }
+    if (action === 'edit') {
+      if (sheetContext && sheetContext.id) openEditSheet(sheetContext.id);
+      return;
+    }
+    if (action === 'tomorrow') {
+      if (sheetContext && sheetContext.id) moveTaskTomorrow(sheetContext.id);
+      return;
+    }
+    if (action === 'delete') {
+      if (sheetContext && sheetContext.id) deleteTask(sheetContext.id);
+      return;
+    }
+    if (action === 'cancel-complete') { closeSheet(); return; }
+    if (action === 'confirm-complete') { confirmComplete(); return; }
+    if (action === 'kaoyan') { openKaoyanSheet(); return; }
+    if (action === 'clear-kaoyan') { clearKaoyan(); return; }
+    if (action === 'timetable') { openTimetableSheet(); return; }
+    if (action === 'import-timetable') { importTimetable(); return; }
+    if (action === 'clear-timetable') { clearTimetable(); return; }
+    if (action === 'export') { exportBackup(); return; }
+    if (action === 'import') { importBackup(); return; }
+    if (action === 'clear-done') { clearCompleted(); return; }
+    if (action === 'confirm') {
+      const cb = sheetContext && sheetContext.cb;
+      if (typeof cb === 'function') cb();
+      return;
+    }
+  });
+
+  sheet.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'priorityInput') syncPriorityStepper();
+  });
+
+  sheet.addEventListener('submit', function (e) {
+    if (e.target.id === 'kaoyanForm') {
+      e.preventDefault();
+      const schoolInput = $('schoolInput');
+      const examDateInput = $('examDateInput');
+      saveKaoyan(schoolInput ? schoolInput.value : '', examDateInput ? examDateInput.value : '');
+      return;
+    }
+    if (e.target.id !== 'editForm') return;
+    e.preventDefault();
+    const input = $('editInput');
+    if (!input || !sheetContext || !sheetContext.id) return;
+    const t = findTask(sheetContext.id);
+    const text = input.value.replace(/\s+/g, ' ').trim().slice(0, MAX_TEXT);
+    if (!text) {
+      input.focus({ preventScroll: true });
+      showToast('先写点内容吧');
+      return;
+    }
+    const priorityInput = $('priorityInput');
+    const priorityRaw = priorityInput ? String(priorityInput.value).trim() : '';
+    let priority = null;
+    if (priorityRaw !== '') {
+      priority = cleanPriority(priorityRaw);
+      if (priority == null) {
+        showToast('优先级填 1–999 的数字就好');
+        if (priorityInput) priorityInput.focus({ preventScroll: true });
+        return;
+      }
+    }
+    if (t) {
+      t.text = text;
+      t.priority = priority;
+      saveTasks();
+      renderAll();
+    }
+    closeSheet();
+  });
+
+  toastAction.addEventListener('click', function () {
+    const fn = toastHandler;
+    toastHandler = null;
+    hideToast();
+    if (typeof fn === 'function') fn();
+  });
+
+  importFile.addEventListener('change', function () {
+    const file = importFile.files && importFile.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () { handleImportText(reader.result); };
+    reader.onerror = function () { showToast('文件没读出来，再试一次吧'); };
+    reader.readAsText(file, 'utf-8');
+    importFile.value = '';
+  });
+
+  timetableFile.addEventListener('change', function () {
+    const file = timetableFile.files && timetableFile.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function () { handleTimetableText(reader.result); };
+    reader.onerror = function () { showToast('课表没读出来，再试一次吧'); };
+    reader.readAsText(file, 'utf-8');
+    timetableFile.value = '';
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && sheetOpen) {
+      e.preventDefault();
+      closeSheet();
+      return;
+    }
+    if (sheetOpen) return;
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); selectDate(addDays(selected, -1)); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); selectDate(addDays(selected, 1)); }
+  });
+
+  if (systemDark) {
+    const onChange = function () { if (prefs.theme === 'system') applyTheme(); };
+    if (systemDark.addEventListener) systemDark.addEventListener('change', onChange);
+    else if (systemDark.addListener) systemDark.addListener(onChange);
+  }
+
+  window.addEventListener('resize', updateViewportHeight);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', updateViewportHeight);
+
+  function checkDayRollover() {
+    const t = todayKey();
+    if (t !== lastToday) {
+      const wasToday = selected === lastToday;
+      lastToday = t;
+      if (wasToday) selected = t;
+      renderAll();
+    }
+  }
+  function refreshLiveCourses() {
+    if (selected === todayKey()) {
+      renderCourses();
+      renderHeader();
+    }
+  }
+  setInterval(function () {
+    checkDayRollover();
+    refreshLiveCourses();
+  }, 30000);
+  document.addEventListener('visibilitychange', function () {
+    if (!document.hidden) {
+      checkDayRollover();
+      refreshLiveCourses();
+      updateViewportHeight();
+    }
+  });
+
+  // APIs exposed to the Android wrapper.
+  window.JinRiBack = function () {
+    if (sheetOpen) { closeSheet(); return true; }
+    if (selected !== todayKey()) { selectDate(todayKey()); return true; }
+    return false;
+  };
+  window.JinRiImport = function (text) {
+    handleImportText(text);
+  };
+  window.JinRiImportTimetable = function (text) {
+    handleTimetableText(text);
+  };
+
+  /* ---------------- boot ---------------- */
+  function boot() {
+    updateViewportHeight();
+    applyTheme();
+    renderAll();
+    updateAddButton();
+    // Keep the composer visible above the keyboard on Android WebView.
+    setTimeout(updateViewportHeight, 120);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
