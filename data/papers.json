@@ -1,0 +1,88 @@
+[
+  {
+    "college": "电子工程与自动化学院",
+    "subject": "模拟电子技术基础",
+    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "papers": [
+      { "year": 2024, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" },
+      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" },
+      { "year": 2022, "type": "期末考试卷 A 卷", "note": "含答案 · 5 页 PDF" },
+      { "year": 2021, "type": "期末考试卷", "note": "含答案 · 5 页 PDF" }
+    ]
+  },
+  {
+    "college": "电子工程与自动化学院",
+    "subject": "数字电子技术基础",
+    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "papers": [
+      { "year": 2024, "type": "期末考试卷", "note": "含答案 · 7 页 PDF" },
+      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 7 页 PDF" },
+      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" }
+    ]
+  },
+  {
+    "college": "电子工程与自动化学院",
+    "subject": "电路分析基础",
+    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "papers": [
+      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 5 页 PDF" },
+      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 5 页 PDF" }
+    ]
+  },
+  {
+    "college": "信息与通信学院",
+    "subject": "信号与系统",
+    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "papers": [
+      { "year": 2024, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" },
+      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" },
+      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" }
+    ]
+  },
+  {
+    "college": "信息与通信学院",
+    "subject": "通信原理",
+    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "papers": [
+      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 8 页 PDF" },
+      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 8 页 PDF" }
+    ]
+  },
+  {
+    "college": "计算机与信息安全学院",
+    "subject": "计算机网络",
+    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "papers": [
+      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 9 页 PDF" },
+      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 8 页 PDF" }
+    ]
+  },
+  {
+    "college": "计算机与信息安全学院",
+    "subject": "数据结构",
+    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "papers": [
+      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 10 页 PDF" },
+      { "year": 2022, "type": "期末考试卷 A 卷", "note": "含答案 · 9 页 PDF" }
+    ]
+  },
+  {
+    "college": "数学与计算科学学院",
+    "subject": "高等数学（上）",
+    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "papers": [
+      { "year": 2024, "type": "期末考试卷", "note": "含答案 · 7 页 PDF" },
+      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" },
+      { "year": 2021, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" }
+    ]
+  },
+  {
+    "college": "数学与计算科学学院",
+    "subject": "线性代数",
+    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "papers": [
+      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" },
+      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" }
+    ]
+  }
+]
