@@ -1,88 +1,1525 @@
 [
   {
-    "college": "电子工程与自动化学院",
-    "subject": "模拟电子技术基础",
-    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
-    "papers": [
-      { "year": 2024, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" },
-      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" },
-      { "year": 2022, "type": "期末考试卷 A 卷", "note": "含答案 · 5 页 PDF" },
-      { "year": 2021, "type": "期末考试卷", "note": "含答案 · 5 页 PDF" }
-    ]
-  },
-  {
-    "college": "电子工程与自动化学院",
-    "subject": "数字电子技术基础",
-    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
-    "papers": [
-      { "year": 2024, "type": "期末考试卷", "note": "含答案 · 7 页 PDF" },
-      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 7 页 PDF" },
-      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" }
-    ]
-  },
-  {
-    "college": "电子工程与自动化学院",
-    "subject": "电路分析基础",
-    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
-    "papers": [
-      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 5 页 PDF" },
-      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 5 页 PDF" }
-    ]
-  },
-  {
-    "college": "信息与通信学院",
-    "subject": "信号与系统",
-    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
-    "papers": [
-      { "year": 2024, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" },
-      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" },
-      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" }
-    ]
-  },
-  {
-    "college": "信息与通信学院",
-    "subject": "通信原理",
-    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
-    "papers": [
-      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 8 页 PDF" },
-      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 8 页 PDF" }
-    ]
-  },
-  {
+    "id": "guet-1",
     "college": "计算机与信息安全学院",
-    "subject": "计算机网络",
-    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "subject": "C语言程序设计A实验",
+    "link": "",
     "papers": [
-      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 9 页 PDF" },
-      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 8 页 PDF" }
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机类 · 3 页"
+      }
     ]
   },
   {
+    "id": "guet-2",
+    "college": "计算机与信息安全学院",
+    "subject": "C语言程序设计（实验）",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-3",
+    "college": "信息与通信学院",
+    "subject": "VLSI设计",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "微电子科学与工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-4",
+    "college": "信息与通信学院",
+    "subject": "信号与系统分析",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷4",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷5",
+        "note": "电子信息类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-5",
+    "college": "信息与通信学院",
+    "subject": "信息论",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "通信工程 · 2 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "通信工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-6",
+    "college": "信息与通信学院",
+    "subject": "信息论基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "通信工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-7",
+    "college": "建筑与交通工程学院",
+    "subject": "公路桥梁施工",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "土木工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-8",
+    "college": "生命与环境科学学院",
+    "subject": "医学电子仪器设计",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "生物医学工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-9",
+    "college": "信息与通信学院",
+    "subject": "半导体器件基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "微电子科学与工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-10",
+    "college": "信息与通信学院",
+    "subject": "半导体物理",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "微电子科学与工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-11",
+    "college": "信息与通信学院",
+    "subject": "半导体物理与器件",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "微电子科学与工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-12",
+    "college": "信息与通信学院",
+    "subject": "单片机与嵌入式系统",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-13",
+    "college": "机电工程学院",
+    "subject": "发电厂电气部分",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电气工程及其自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-14",
+    "college": "计算机与信息安全学院",
+    "subject": "图像处理技术",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机科学与技术 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-15",
+    "college": "建筑与交通工程学院",
+    "subject": "土力学",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "土木工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-16",
+    "college": "建筑与交通工程学院",
+    "subject": "土木工程材料",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "土木工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-17",
+    "college": "商学院",
+    "subject": "基础工业工程",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "工业工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-18",
+    "college": "建筑与交通工程学院",
+    "subject": "基础工程",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "土木工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-19",
+    "college": "数学与计算科学学院",
+    "subject": "复变函数与积分变换",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-20",
+    "college": "光电工程学院",
+    "subject": "大学物理A1",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校理工类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-21",
+    "college": "光电工程学院",
+    "subject": "大学物理A2",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校理工类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "全校理工类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-22",
+    "college": "光电工程学院",
+    "subject": "大学物理B",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校理工类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "全校理工类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-23",
+    "college": "外国语学院",
+    "subject": "大学英语4",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校非英语专业 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-24",
+    "college": "机电工程学院",
+    "subject": "工程力学",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "机械类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-25",
+    "college": "机电工程学院",
+    "subject": "工程图学2",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "机械类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-26",
+    "college": "建筑与交通工程学院",
+    "subject": "工程地质",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "土木工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-27",
+    "college": "数学与计算科学学院",
+    "subject": "工程数学",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-28",
+    "college": "数学与计算科学学院",
+    "subject": "工程数学（复变函数与积分变换）",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-29",
+    "college": "建筑与交通工程学院",
+    "subject": "工程测量学",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "土木工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-30",
+    "college": "机电工程学院",
+    "subject": "工程热物理基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "机械类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-31",
+    "college": "建筑与交通工程学院",
+    "subject": "工程荷载",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "土木工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-32",
+    "college": "信息与通信学院",
+    "subject": "惯性导航原理及应用",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "导航工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-33",
+    "college": "信息与通信学院",
+    "subject": "数字信号处理（外文教材）",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "电子信息类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-34",
+    "college": "信息与通信学院",
+    "subject": "数字逻辑",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷4",
+        "note": "电子信息类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-35",
+    "college": "信息与通信学院",
+    "subject": "数字逻辑实验",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 2 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-36",
+    "college": "计算机与信息安全学院",
+    "subject": "数据库系统原理",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机科学与技术 · 2 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "计算机科学与技术 · 1 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-37",
+    "college": "人工智能学院",
+    "subject": "数据挖掘",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "数据科学与大数据技术 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-38",
     "college": "计算机与信息安全学院",
     "subject": "数据结构",
-    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "link": "",
     "papers": [
-      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 10 页 PDF" },
-      { "year": 2022, "type": "期末考试卷 A 卷", "note": "含答案 · 9 页 PDF" }
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机科学与技术 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "计算机科学与技术 · 3 页"
+      }
     ]
   },
   {
-    "college": "数学与计算科学学院",
-    "subject": "高等数学（上）",
-    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "id": "guet-39",
+    "college": "计算机与信息安全学院",
+    "subject": "数据结构与算法",
+    "link": "",
     "papers": [
-      { "year": 2024, "type": "期末考试卷", "note": "含答案 · 7 页 PDF" },
-      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" },
-      { "year": 2021, "type": "期末考试卷", "note": "含答案 · 6 页 PDF" }
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机科学与技术 · 3 页"
+      }
     ]
   },
   {
-    "college": "数学与计算科学学院",
-    "subject": "线性代数",
-    "link": "https://m.tb.cn/h.jI5DR8b?tk=R5DH6Rmw7RL",
+    "id": "guet-40",
+    "college": "计算机与信息安全学院",
+    "subject": "数据结构与算法（Java）",
+    "link": "",
     "papers": [
-      { "year": 2023, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" },
-      { "year": 2022, "type": "期末考试卷", "note": "含答案 · 4 页 PDF" }
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "软件工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-41",
+    "college": "机电工程学院",
+    "subject": "新型电源技术",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电气工程及其自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-42",
+    "college": "电子工程与自动化学院",
+    "subject": "智能仪器",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "测控技术与仪器 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-43",
+    "college": "数学与计算科学学院",
+    "subject": "最优化方法",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "信息与计算科学 · 1 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "信息与计算科学 · 1 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-44",
+    "college": "人工智能学院",
+    "subject": "机器人建模与控制",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "机器人工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-45",
+    "college": "人工智能学院",
+    "subject": "机器学习",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "人工智能 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-46",
+    "college": "机电工程学院",
+    "subject": "机械精度设计",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "机械设计制造及其自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-47",
+    "college": "机电工程学院",
+    "subject": "机械设计基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "机械设计制造及其自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-48",
+    "college": "材料科学与工程学院",
+    "subject": "材料科学基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "材料科学与工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-49",
+    "college": "数学与计算科学学院",
+    "subject": "概率论与数理统计",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校理工类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "全校理工类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-50",
+    "college": "信息与通信学院",
+    "subject": "模拟电子技术",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "电子信息类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-51",
+    "college": "信息与通信学院",
+    "subject": "模电实验",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-52",
+    "college": "马克思主义学院",
+    "subject": "毛概",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校本科生 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-53",
+    "college": "机电工程学院",
+    "subject": "热工基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "机械类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-54",
+    "college": "建筑与交通工程学院",
+    "subject": "热质交换原理与设备",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "建筑环境与能源应用工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-55",
+    "college": "材料科学与工程学院",
+    "subject": "物理化学",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "材料类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-56",
+    "college": "光电工程学院",
+    "subject": "物理实验",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校理工类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-57",
+    "college": "电子工程与自动化学院",
+    "subject": "现代检测与自动检测技术",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "测控技术与仪器 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-58",
+    "college": "电子工程与自动化学院",
+    "subject": "电力拖动控制系统",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-59",
+    "college": "机电工程学院",
+    "subject": "电力电子技术",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电气工程及其自动化 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电气工程及其自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-60",
+    "college": "机电工程学院",
+    "subject": "电力系统分析",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电气工程及其自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-61",
+    "college": "机电工程学院",
+    "subject": "电力系统继电保护",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电气工程及其自动化 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-62",
+    "college": "机电工程学院",
+    "subject": "电力系统规划",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电气工程及其自动化 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-63",
+    "college": "电子工程与自动化学院",
+    "subject": "电子技术B",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "自动化类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-64",
+    "college": "电子工程与自动化学院",
+    "subject": "电子测量与仪器",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "测控技术与仪器 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-65",
+    "college": "机电工程学院",
+    "subject": "电工与电子技术实验",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "机械类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-66",
+    "college": "机电工程学院",
+    "subject": "电工电子学",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "机械类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-67",
+    "college": "机电工程学院",
+    "subject": "电机学",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电气工程及其自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-68",
+    "college": "机电工程学院",
+    "subject": "电气系统与CAD",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电气工程及其自动化 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-69",
+    "college": "信息与通信学院",
+    "subject": "电磁场",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "电子科学与技术 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "补充页",
+        "note": "信息与通信学院_电子信息类 · 1 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-70",
+    "college": "信息与通信学院",
+    "subject": "电磁场与微波技术",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 2 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "电子信息类 · 4 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-71",
+    "college": "电子工程与自动化学院",
+    "subject": "电路与电子技术基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-72",
+    "college": "信息与通信学院",
+    "subject": "电路分析基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "电子信息类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-73",
+    "college": "信息与通信学院",
+    "subject": "电路分析基础实验",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-74",
+    "college": "电子工程与自动化学院",
+    "subject": "电路原理",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-75",
+    "college": "计算机与信息安全学院",
+    "subject": "离散数学B",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-76",
+    "college": "计算机与信息安全学院",
+    "subject": "算法设计与分析",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机科学与技术 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-77",
+    "college": "数学与计算科学学院",
+    "subject": "线性代数A",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校理工类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-78",
+    "college": "数学与计算科学学院",
+    "subject": "线性代数B",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校理工类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-79",
+    "college": "建筑与交通工程学院",
+    "subject": "结构力学",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "土木工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-80",
+    "college": "建筑与交通工程学院",
+    "subject": "能源与环境",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "建筑环境与能源应用工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-81",
+    "college": "电子工程与自动化学院",
+    "subject": "自动化仪表与过程控制",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-82",
+    "college": "电子工程与自动化学院",
+    "subject": "自动控制原理",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-83",
+    "college": "电子工程与自动化学院",
+    "subject": "自动控制原理基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-84",
+    "college": "电子工程与自动化学院",
+    "subject": "自动控制理论",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-85",
+    "college": "材料科学与工程学院",
+    "subject": "薄膜技术与材料",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "材料科学与工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-86",
+    "college": "电子工程与自动化学院",
+    "subject": "计算机控制技术",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-87",
+    "college": "计算机与信息安全学院",
+    "subject": "计算机组成与系统结构",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机科学与技术 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "计算机科学与技术 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-88",
+    "college": "计算机与信息安全学院",
+    "subject": "计算机组成原理",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机科学与技术 · 2 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "计算机科学与技术 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-89",
+    "college": "计算机与信息安全学院",
+    "subject": "计算机网络",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "计算机科学与技术 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "计算机科学与技术 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "计算机科学与技术 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷4",
+        "note": "计算机科学与技术 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-90",
+    "college": "计算机与信息安全学院",
+    "subject": "软件工程",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "软件工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-91",
+    "college": "电子工程与自动化学院",
+    "subject": "过程控制技术",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-92",
+    "college": "电子工程与自动化学院",
+    "subject": "运动控制系统",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "自动化 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-93",
+    "college": "信息与通信学院",
+    "subject": "通信原理",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "通信工程 · 2 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "通信工程 · 4 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "电子信息工程中外合作 · 1 页"
+      },
+      {
+        "year": 0,
+        "type": "补充页",
+        "note": "信息与通信学院_通信工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-94",
+    "college": "信息与通信学院",
+    "subject": "通信原理B",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "通信工程 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "补充页",
+        "note": "信息与通信学院_通信工程 · 5 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-95",
+    "college": "信息与通信学院",
+    "subject": "通信电子电路",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "电子信息类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "电子信息类 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-96",
+    "college": "信息与通信学院",
+    "subject": "随机信号分析基础",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "通信工程 · 2 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "通信工程 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-97",
+    "college": "商学院",
+    "subject": "项目管理",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "工业工程 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-98",
+    "college": "马克思主义学院",
+    "subject": "马原",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校本科生 · 3 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-99",
+    "college": "数学与计算科学学院",
+    "subject": "高等数学A2",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校理工类 · 2 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷2",
+        "note": "全校理工类 · 3 页"
+      },
+      {
+        "year": 0,
+        "type": "试卷3",
+        "note": "全校理工类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-100",
+    "college": "数学与计算科学学院",
+    "subject": "高等数学C2",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "全校理工类 · 2 页"
+      }
+    ]
+  },
+  {
+    "id": "guet-101",
+    "college": "信息与通信学院",
+    "subject": "高频电子线路",
+    "link": "",
+    "papers": [
+      {
+        "year": 0,
+        "type": "试卷1",
+        "note": "通信工程 · 3 页"
+      }
     ]
   }
 ]
